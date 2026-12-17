@@ -1,0 +1,1016 @@
+{
+  "notes": "Stage 3 CPU. Timing on each profile row is shared with stream. See stage_3_report.md and cleanup_benchmarks.md for conditions and differences.",
+  "manual_12": {
+    "Clean Dictation": {
+      "marks": {
+        ",": {
+          "hit": 3,
+          "gold": 7,
+          "found": 8,
+          "precision": 0.375,
+          "recall": 0.42857142857142855,
+          "f1": 0.4
+        },
+        "overall": {
+          "hit": 17,
+          "gold": 22,
+          "found": 23,
+          "precision": 0.7391304347826086,
+          "recall": 0.7727272727272727,
+          "f1": 0.7555555555555555
+        },
+        ".": {
+          "hit": 8,
+          "gold": 8,
+          "found": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "?": {
+          "hit": 5,
+          "gold": 5,
+          "found": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clips": 12,
+      "duration": 44.6600625,
+      "seconds": 7.172169972793199,
+      "cpu_cores": 0.99631643297727,
+      "rtf": 0.1605947141877197,
+      "decode_calls": 14,
+      "median_p95": [
+        0.41482230499968864,
+        1.0093293588550294
+      ],
+      "references": 12,
+      "words": 104,
+      "errors": 1,
+      "wer": 0.009615384615384616,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "punctuation_sites": 24,
+      "punctuation": 0.6666666666666666,
+      "matched": 103,
+      "capitalization": 0.9902912621359223
+    },
+    "Custom": {
+      "marks": {
+        ",": {
+          "hit": 3,
+          "gold": 7,
+          "found": 8,
+          "precision": 0.375,
+          "recall": 0.42857142857142855,
+          "f1": 0.4
+        },
+        "overall": {
+          "hit": 17,
+          "gold": 22,
+          "found": 23,
+          "precision": 0.7391304347826086,
+          "recall": 0.7727272727272727,
+          "f1": 0.7555555555555555
+        },
+        ".": {
+          "hit": 8,
+          "gold": 8,
+          "found": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "?": {
+          "hit": 5,
+          "gold": 5,
+          "found": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clips": 12,
+      "duration": 44.6600625,
+      "seconds": 7.172169972793199,
+      "cpu_cores": 0.99631643297727,
+      "rtf": 0.1605947141877197,
+      "decode_calls": 14,
+      "median_p95": [
+        0.41482230499968864,
+        1.0093293588550294
+      ],
+      "references": 12,
+      "words": 104,
+      "errors": 1,
+      "wer": 0.009615384615384616,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "punctuation_sites": 24,
+      "punctuation": 0.6666666666666666,
+      "matched": 103,
+      "capitalization": 0.9902912621359223
+    },
+    "Fiction": {
+      "marks": {
+        ",": {
+          "hit": 3,
+          "gold": 7,
+          "found": 8,
+          "precision": 0.375,
+          "recall": 0.42857142857142855,
+          "f1": 0.4
+        },
+        "overall": {
+          "hit": 17,
+          "gold": 22,
+          "found": 23,
+          "precision": 0.7391304347826086,
+          "recall": 0.7727272727272727,
+          "f1": 0.7555555555555555
+        },
+        ".": {
+          "hit": 8,
+          "gold": 8,
+          "found": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "?": {
+          "hit": 5,
+          "gold": 5,
+          "found": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clips": 12,
+      "duration": 44.6600625,
+      "seconds": 7.172169972793199,
+      "cpu_cores": 0.99631643297727,
+      "rtf": 0.1605947141877197,
+      "decode_calls": 14,
+      "median_p95": [
+        0.41482230499968864,
+        1.0093293588550294
+      ],
+      "references": 12,
+      "words": 104,
+      "errors": 1,
+      "wer": 0.009615384615384616,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "punctuation_sites": 24,
+      "punctuation": 0.6666666666666666,
+      "matched": 103,
+      "capitalization": 0.9902912621359223
+    },
+    "Verbatim": {
+      "marks": {
+        ",": {
+          "hit": 3,
+          "gold": 7,
+          "found": 8,
+          "precision": 0.375,
+          "recall": 0.42857142857142855,
+          "f1": 0.4
+        },
+        "overall": {
+          "hit": 17,
+          "gold": 22,
+          "found": 23,
+          "precision": 0.7391304347826086,
+          "recall": 0.7727272727272727,
+          "f1": 0.7555555555555555
+        },
+        ".": {
+          "hit": 8,
+          "gold": 8,
+          "found": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "?": {
+          "hit": 5,
+          "gold": 5,
+          "found": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clips": 12,
+      "duration": 44.6600625,
+      "seconds": 7.172169972793199,
+      "cpu_cores": 0.99631643297727,
+      "rtf": 0.1605947141877197,
+      "decode_calls": 14,
+      "median_p95": [
+        0.41482230499968864,
+        1.0093293588550294
+      ],
+      "references": 12,
+      "words": 104,
+      "errors": 1,
+      "wer": 0.009615384615384616,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "punctuation_sites": 24,
+      "punctuation": 0.6666666666666666,
+      "matched": 103,
+      "capitalization": 0.9805825242718447
+    },
+    "direct": {
+      "marks": {
+        ",": {
+          "hit": 4,
+          "gold": 7,
+          "found": 9,
+          "precision": 0.4444444444444444,
+          "recall": 0.5714285714285714,
+          "f1": 0.5
+        },
+        "overall": {
+          "hit": 16,
+          "gold": 22,
+          "found": 22,
+          "precision": 0.7272727272727273,
+          "recall": 0.7272727272727273,
+          "f1": 0.7272727272727273
+        },
+        ".": {
+          "hit": 6,
+          "gold": 8,
+          "found": 7,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1": 0.8
+        },
+        "?": {
+          "hit": 5,
+          "gold": 5,
+          "found": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clips": 12,
+      "duration": 44.6600625,
+      "seconds": 7.155865112901665,
+      "cpu_cores": 0.9961241378276317,
+      "rtf": 0.1602296260311249,
+      "decode_calls": 12,
+      "median_p95": [
+        0.4685506600071676,
+        1.2303382328798758
+      ],
+      "references": 12,
+      "words": 104,
+      "errors": 0,
+      "wer": 0.0,
+      "substitutions": 0,
+      "deletions": 0,
+      "insertions": 0,
+      "punctuation_sites": 25,
+      "punctuation": 0.6,
+      "matched": 104,
+      "capitalization": 0.9711538461538461
+    },
+    "stream": {
+      "marks": {
+        ",": {
+          "hit": 3,
+          "gold": 7,
+          "found": 8,
+          "precision": 0.375,
+          "recall": 0.42857142857142855,
+          "f1": 0.4
+        },
+        "overall": {
+          "hit": 17,
+          "gold": 22,
+          "found": 23,
+          "precision": 0.7391304347826086,
+          "recall": 0.7727272727272727,
+          "f1": 0.7555555555555555
+        },
+        ".": {
+          "hit": 8,
+          "gold": 8,
+          "found": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "?": {
+          "hit": 5,
+          "gold": 5,
+          "found": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clips": 12,
+      "duration": 44.6600625,
+      "seconds": 7.172169972793199,
+      "cpu_cores": 0.99631643297727,
+      "rtf": 0.1605947141877197,
+      "decode_calls": 14,
+      "median_p95": [
+        0.41482230499968864,
+        1.0093293588550294
+      ],
+      "references": 12,
+      "words": 104,
+      "errors": 1,
+      "wer": 0.009615384615384616,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "punctuation_sites": 24,
+      "punctuation": 0.6666666666666666,
+      "matched": 103,
+      "capitalization": 0.9805825242718447
+    }
+  },
+  "broad_80": {
+    "Clean Dictation": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 164.7046379945823,
+      "cpu_cores": 0.9947179168712248,
+      "rtf": 0.22498324607680437,
+      "decode_calls": 117,
+      "median_p95": [
+        1.141070976969786,
+        2.8448956422274922
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    },
+    "Custom": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 164.7046379945823,
+      "cpu_cores": 0.9947179168712248,
+      "rtf": 0.22498324607680437,
+      "decode_calls": 117,
+      "median_p95": [
+        1.141070976969786,
+        2.8448956422274922
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    },
+    "Fiction": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 164.7046379945823,
+      "cpu_cores": 0.9947179168712248,
+      "rtf": 0.22498324607680437,
+      "decode_calls": 117,
+      "median_p95": [
+        1.141070976969786,
+        2.8448956422274922
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    },
+    "Verbatim": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 164.7046379945823,
+      "cpu_cores": 0.9947179168712248,
+      "rtf": 0.22498324607680437,
+      "decode_calls": 117,
+      "median_p95": [
+        1.141070976969786,
+        2.8448956422274922
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    },
+    "direct": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 168.87695124512538,
+      "cpu_cores": 0.9945889651939598,
+      "rtf": 0.23068254264905586,
+      "decode_calls": 80,
+      "median_p95": [
+        1.6767380840028636,
+        4.980326119405795
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 33,
+      "wer": 0.017469560614081524,
+      "substitutions": 28,
+      "deletions": 2,
+      "insertions": 3,
+      "matched": 1859
+    },
+    "stream": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 164.7046379945823,
+      "cpu_cores": 0.9947179168712248,
+      "rtf": 0.22498324607680437,
+      "decode_calls": 117,
+      "median_p95": [
+        1.141070976969786,
+        2.8448956422274922
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    }
+  },
+  "synthetic_8": {
+    "Clean Dictation": {
+      "marks": {
+        ".": {
+          "hit": 3,
+          "gold": 4,
+          "found": 5,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666
+        },
+        "overall": {
+          "hit": 7,
+          "gold": 9,
+          "found": 10,
+          "precision": 0.7,
+          "recall": 0.7777777777777778,
+          "f1": 0.7368421052631579
+        },
+        ",": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "quote": {
+          "hit": 2,
+          "gold": 2,
+          "found": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "?": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "apostrophe": {
+          "hit": 0,
+          "gold": 0,
+          "found": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "clips": 8,
+      "duration": 19.5433125,
+      "seconds": 4.458095418929588,
+      "cpu_cores": 0.9960761071072384,
+      "rtf": 0.22811360248829815,
+      "decode_calls": 8,
+      "median_p95": [
+        0.5092483429762069,
+        0.8621033879229797
+      ],
+      "references": 8,
+      "words": 29,
+      "errors": 10,
+      "wer": 0.3448275862068966,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 5,
+      "punctuation_sites": 6,
+      "punctuation": 0.8333333333333334,
+      "matched": 24,
+      "capitalization": 1.0
+    },
+    "Custom": {
+      "marks": {
+        ".": {
+          "hit": 3,
+          "gold": 4,
+          "found": 5,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666
+        },
+        "overall": {
+          "hit": 7,
+          "gold": 9,
+          "found": 10,
+          "precision": 0.7,
+          "recall": 0.7777777777777778,
+          "f1": 0.7368421052631579
+        },
+        ",": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "quote": {
+          "hit": 2,
+          "gold": 2,
+          "found": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "?": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "!": {
+          "hit": 1,
+          "gold": 1,
+          "found": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "apostrophe": {
+          "hit": 0,
+          "gold": 0,
+          "found": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "clips": 8,
+      "duration": 19.5433125,
+      "seconds": 4.458095418929588,
+      "cpu_cores": 0.9960761071072384,
+      "rtf": 0.22811360248829815,
+      "decode_calls": 8,
+      "median_p95": [
+        0.5092483429762069,
+        0.8621033879229797
+      ],
+      "references": 8,
+      "words": 29,
+      "errors": 10,
+      "wer": 0.3448275862068966,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 5,
+      "punctuation_sites": 6,
+      "punctuation": 0.8333333333333334,
+      "matched": 24,
+      "capitalization": 1.0
+    },
+    "Fiction": {
+      "marks": {
+        ".": {
+          "hit": 2,
+          "gold": 4,
+          "found": 7,
+          "precision": 0.2857142857142857,
+          "recall": 0.5,
+          "f1": 0.36363636363636365
+        },
+        "overall": {
+          "hit": 2,
+          "gold": 9,
+          "found": 9,
+          "precision": 0.2222222222222222,
+          "recall": 0.2222222222222222,
+          "f1": 0.2222222222222222
+        },
+        ",": {
+          "hit": 0,
+          "gold": 1,
+          "found": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "quote": {
+          "hit": 0,
+          "gold": 2,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "?": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 0,
+          "gold": 0,
+          "found": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "clips": 8,
+      "duration": 19.5433125,
+      "seconds": 4.458095418929588,
+      "cpu_cores": 0.9960761071072384,
+      "rtf": 0.22811360248829815,
+      "decode_calls": 8,
+      "median_p95": [
+        0.5092483429762069,
+        0.8621033879229797
+      ],
+      "references": 8,
+      "words": 29,
+      "errors": 19,
+      "wer": 0.6551724137931034,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 14,
+      "punctuation_sites": 6,
+      "punctuation": 0.3333333333333333,
+      "matched": 24,
+      "capitalization": 0.9583333333333334
+    },
+    "Verbatim": {
+      "marks": {
+        ".": {
+          "hit": 2,
+          "gold": 4,
+          "found": 8,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333
+        },
+        "overall": {
+          "hit": 2,
+          "gold": 9,
+          "found": 10,
+          "precision": 0.2,
+          "recall": 0.2222222222222222,
+          "f1": 0.21052631578947367
+        },
+        ",": {
+          "hit": 0,
+          "gold": 1,
+          "found": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "quote": {
+          "hit": 0,
+          "gold": 2,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "?": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 0,
+          "gold": 0,
+          "found": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "clips": 8,
+      "duration": 19.5433125,
+      "seconds": 4.458095418929588,
+      "cpu_cores": 0.9960761071072384,
+      "rtf": 0.22811360248829815,
+      "decode_calls": 8,
+      "median_p95": [
+        0.5092483429762069,
+        0.8621033879229797
+      ],
+      "references": 8,
+      "words": 29,
+      "errors": 22,
+      "wer": 0.7586206896551724,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 17,
+      "punctuation_sites": 6,
+      "punctuation": 0.3333333333333333,
+      "matched": 24,
+      "capitalization": 0.9583333333333334
+    },
+    "stream": {
+      "marks": {
+        ".": {
+          "hit": 2,
+          "gold": 4,
+          "found": 8,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333
+        },
+        "overall": {
+          "hit": 2,
+          "gold": 9,
+          "found": 10,
+          "precision": 0.2,
+          "recall": 0.2222222222222222,
+          "f1": 0.21052631578947367
+        },
+        ",": {
+          "hit": 0,
+          "gold": 1,
+          "found": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "quote": {
+          "hit": 0,
+          "gold": 2,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "?": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "!": {
+          "hit": 0,
+          "gold": 1,
+          "found": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "apostrophe": {
+          "hit": 0,
+          "gold": 0,
+          "found": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "clips": 8,
+      "duration": 19.5433125,
+      "seconds": 4.458095418929588,
+      "cpu_cores": 0.9960761071072384,
+      "rtf": 0.22811360248829815,
+      "decode_calls": 8,
+      "median_p95": [
+        0.5092483429762069,
+        0.8621033879229797
+      ],
+      "references": 8,
+      "words": 29,
+      "errors": 22,
+      "wer": 0.7586206896551724,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 17,
+      "punctuation_sites": 6,
+      "punctuation": 0.3333333333333333,
+      "matched": 24,
+      "capitalization": 0.9583333333333334
+    }
+  },
+  "text": {
+    "development": {
+      "cases": 272,
+      "exact": 272,
+      "protected": 155,
+      "unwanted": 0,
+      "negative": 214,
+      "false_activation": 0,
+      "repeat_expected": 9,
+      "repeat_applied": 9,
+      "repeat_correct": 9,
+      "filler_expected": 16,
+      "filler_applied": 16,
+      "filler_correct": 16,
+      "original_errors": 164,
+      "processed_errors": 0,
+      "words": 892,
+      "changed": 108,
+      "right_changes": 108,
+      "commands": 58,
+      "successful": 58
+    },
+    "held_out": {
+      "cases": 90,
+      "exact": 90,
+      "protected": 51,
+      "unwanted": 0,
+      "negative": 70,
+      "false_activation": 0,
+      "repeat_expected": 3,
+      "repeat_applied": 3,
+      "repeat_correct": 3,
+      "filler_expected": 6,
+      "filler_applied": 6,
+      "filler_correct": 6,
+      "original_errors": 61,
+      "processed_errors": 0,
+      "words": 297,
+      "changed": 36,
+      "right_changes": 36,
+      "commands": 20,
+      "successful": 20
+    }
+  }
+}

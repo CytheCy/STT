@@ -1,0 +1,651 @@
+{
+  "text": {
+    "train": {
+      "cases": 208,
+      "multi": 95,
+      "multi_ok": 95,
+      "multi_applied": 95,
+      "expected": 120,
+      "changed": 120,
+      "correct": 120,
+      "negative": 88,
+      "false": 0,
+      "words": 768,
+      "errors": 0,
+      "original": 230,
+      "misses": 0,
+      "plural": 17,
+      "plural_ok": 17,
+      "plural_applied": 0,
+      "single": 2,
+      "single_ok": 2,
+      "single_applied": 2,
+      "boundary": 19,
+      "boundary_ok": 19,
+      "boundary_applied": 0,
+      "cross": 13,
+      "cross_ok": 13,
+      "cross_applied": 13,
+      "protected": 13,
+      "protected_ok": 13,
+      "protected_applied": 0,
+      "context": 10,
+      "context_ok": 10,
+      "context_applied": 10,
+      "conflicts_flagged": 4,
+      "conflict": 4,
+      "conflict_ok": 4,
+      "conflict_applied": 0,
+      "approx": 31,
+      "approx_ok": 31,
+      "approx_applied": 0,
+      "wanted": 13,
+      "offers": 12,
+      "hits": 12,
+      "manual": 4,
+      "manual_ok": 4,
+      "manual_applied": 0
+    },
+    "dev": {
+      "cases": 540,
+      "multi": 258,
+      "multi_ok": 258,
+      "multi_applied": 258,
+      "expected": 342,
+      "changed": 343,
+      "correct": 342,
+      "negative": 198,
+      "false": 1,
+      "words": 1995,
+      "errors": 0,
+      "original": 657,
+      "misses": 1,
+      "boundary": 40,
+      "boundary_ok": 40,
+      "boundary_applied": 0,
+      "cross": 56,
+      "cross_ok": 56,
+      "cross_applied": 56,
+      "plural": 47,
+      "plural_ok": 46,
+      "plural_applied": 1,
+      "single": 8,
+      "single_ok": 8,
+      "single_applied": 8,
+      "protected": 34,
+      "protected_ok": 34,
+      "protected_applied": 0,
+      "context": 20,
+      "context_ok": 20,
+      "context_applied": 20,
+      "manual": 8,
+      "manual_ok": 8,
+      "manual_applied": 0,
+      "approx": 63,
+      "approx_ok": 63,
+      "approx_applied": 0,
+      "wanted": 29,
+      "offers": 28,
+      "hits": 28,
+      "conflicts_flagged": 6,
+      "conflict": 6,
+      "conflict_ok": 6,
+      "conflict_applied": 0
+    },
+    "held": {
+      "cases": 216,
+      "multi": 115,
+      "multi_ok": 115,
+      "multi_applied": 115,
+      "expected": 132,
+      "changed": 132,
+      "correct": 132,
+      "negative": 84,
+      "false": 0,
+      "words": 788,
+      "errors": 0,
+      "original": 260,
+      "misses": 0,
+      "cross": 9,
+      "cross_ok": 9,
+      "cross_applied": 9,
+      "single": 2,
+      "single_ok": 2,
+      "single_applied": 2,
+      "boundary": 21,
+      "boundary_ok": 21,
+      "boundary_applied": 0,
+      "plural": 16,
+      "plural_ok": 16,
+      "plural_applied": 0,
+      "protected": 19,
+      "protected_ok": 19,
+      "protected_applied": 0,
+      "approx": 26,
+      "approx_ok": 26,
+      "approx_applied": 0,
+      "wanted": 6,
+      "offers": 4,
+      "hits": 4,
+      "context": 6,
+      "context_ok": 6,
+      "context_applied": 6,
+      "conflicts_flagged": 2,
+      "conflict": 2,
+      "conflict_ok": 2,
+      "conflict_applied": 0
+    }
+  },
+  "speech": {
+    "clips": {
+      "Clean Dictation": {
+        "words": 104,
+        "errors": 1,
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 14.8109744819958,
+        "rtf": 0.33163801510568414,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0
+      },
+      "Custom": {
+        "words": 104,
+        "errors": 1,
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 14.8109744819958,
+        "rtf": 0.33163801510568414,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0
+      },
+      "Fiction": {
+        "words": 104,
+        "errors": 1,
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 14.8109744819958,
+        "rtf": 0.33163801510568414,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0
+      },
+      "Verbatim": {
+        "words": 104,
+        "errors": 1,
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 14.8109744819958,
+        "rtf": 0.33163801510568414,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0
+      },
+      "direct": {
+        "words": 104,
+        "errors": 0,
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 15.034202567992907,
+        "rtf": 0.33663639785530763,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0
+      },
+      "stream": {
+        "words": 104,
+        "errors": 1,
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 14.8109744819958,
+        "rtf": 0.33163801510568414,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0
+      }
+    },
+    "broad": {
+      "Clean Dictation": {
+        "words": 1889,
+        "errors": 36,
+        "clips": 80,
+        "duration": 732.075125,
+        "seconds": 186.44117781901878,
+        "rtf": 0.2546749253623647,
+        "substitutions": 29,
+        "deletions": 2,
+        "insertions": 5
+      },
+      "Custom": {
+        "words": 1889,
+        "errors": 36,
+        "clips": 80,
+        "duration": 732.075125,
+        "seconds": 186.44117781901878,
+        "rtf": 0.2546749253623647,
+        "substitutions": 29,
+        "deletions": 2,
+        "insertions": 5
+      },
+      "Fiction": {
+        "words": 1889,
+        "errors": 36,
+        "clips": 80,
+        "duration": 732.075125,
+        "seconds": 186.44117781901878,
+        "rtf": 0.2546749253623647,
+        "substitutions": 29,
+        "deletions": 2,
+        "insertions": 5
+      },
+      "Verbatim": {
+        "words": 1889,
+        "errors": 36,
+        "clips": 80,
+        "duration": 732.075125,
+        "seconds": 186.44117781901878,
+        "rtf": 0.2546749253623647,
+        "substitutions": 29,
+        "deletions": 2,
+        "insertions": 5
+      },
+      "direct": {
+        "words": 1889,
+        "errors": 33,
+        "clips": 80,
+        "duration": 732.075125,
+        "seconds": 174.56709934098762,
+        "rtf": 0.23845517130634322,
+        "substitutions": 28,
+        "deletions": 2,
+        "insertions": 3
+      },
+      "stream": {
+        "words": 1889,
+        "errors": 36,
+        "clips": 80,
+        "duration": 732.075125,
+        "seconds": 186.44117781901878,
+        "rtf": 0.2546749253623647,
+        "substitutions": 29,
+        "deletions": 2,
+        "insertions": 5
+      }
+    },
+    "synthetic": {
+      "Clean Dictation": {
+        "words": 29,
+        "errors": 10,
+        "clips": 8,
+        "duration": 19.5433125,
+        "seconds": 3.6462519460037583,
+        "rtf": 0.1865728722295035,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 5
+      },
+      "Custom": {
+        "words": 29,
+        "errors": 10,
+        "clips": 8,
+        "duration": 19.5433125,
+        "seconds": 3.6462519460037583,
+        "rtf": 0.1865728722295035,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 5
+      },
+      "Fiction": {
+        "words": 29,
+        "errors": 19,
+        "clips": 8,
+        "duration": 19.5433125,
+        "seconds": 3.6462519460037583,
+        "rtf": 0.1865728722295035,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 14
+      },
+      "Verbatim": {
+        "words": 29,
+        "errors": 22,
+        "clips": 8,
+        "duration": 19.5433125,
+        "seconds": 3.6462519460037583,
+        "rtf": 0.1865728722295035,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 17
+      },
+      "direct": {
+        "words": 29,
+        "errors": 22,
+        "clips": 8,
+        "duration": 19.5433125,
+        "seconds": 3.6379082089988515,
+        "rtf": 0.1861459365703154,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 18
+      },
+      "stream": {
+        "words": 29,
+        "errors": 22,
+        "clips": 8,
+        "duration": 19.5433125,
+        "seconds": 3.6462519460037583,
+        "rtf": 0.1865728722295035,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 17
+      }
+    }
+  },
+  "scale_ms_and_MiB": [
+    {
+      "n": 100,
+      "insert": 4.386,
+      "read": 4.965,
+      "index": 1.259,
+      "rss_delta": 0.3,
+      "exact": [
+        0.0768,
+        0.0844
+      ],
+      "approx": [
+        0.0985,
+        0.1642
+      ],
+      "update": 1.155,
+      "export": 2.089,
+      "import": 10.804,
+      "off": 12.545,
+      "on": 12.027,
+      "manager": 23.011,
+      "search": 6.548,
+      "commit": [
+        0.625,
+        1.208
+      ],
+      "typing": [
+        1.521,
+        2.993
+      ],
+      "rss": [
+        130.97,
+        131.12,
+        131.34,
+        131.98
+      ]
+    },
+    {
+      "n": 1000,
+      "insert": 35.908,
+      "read": 31.332,
+      "index": 9.639,
+      "rss_delta": 2.1,
+      "exact": [
+        0.0847,
+        0.1674
+      ],
+      "approx": [
+        0.1123,
+        0.2286
+      ],
+      "update": 0.963,
+      "export": 7.625,
+      "import": 46.345,
+      "off": 12.072,
+      "on": 11.187,
+      "manager": 20.31,
+      "search": 6.4,
+      "commit": [
+        0.628,
+        0.861
+      ],
+      "typing": [
+        1.634,
+        2.271
+      ],
+      "rss": [
+        132.6,
+        132.74,
+        132.93,
+        133.96
+      ]
+    },
+    {
+      "n": 10000,
+      "insert": 348.816,
+      "read": 262.841,
+      "index": 88.426,
+      "rss_delta": 14.8,
+      "exact": [
+        0.0526,
+        0.0614
+      ],
+      "approx": [
+        0.0621,
+        0.0716
+      ],
+      "update": 0.853,
+      "export": 41.218,
+      "import": 397.318,
+      "off": 11.801,
+      "on": 10.871,
+      "manager": 35.793,
+      "search": 9.68,
+      "commit": [
+        0.64,
+        1.22
+      ],
+      "typing": [
+        1.499,
+        2.876
+      ],
+      "rss": [
+        160.92,
+        161.09,
+        161.09,
+        161.09
+      ]
+    },
+    {
+      "n": 50000,
+      "insert": 1167.323,
+      "read": 626.609,
+      "index": 301.964,
+      "rss_delta": 66.9,
+      "exact": [
+        0.0632,
+        0.0709
+      ],
+      "approx": [
+        0.0692,
+        0.0798
+      ],
+      "update": 0.831,
+      "export": 275.708,
+      "import": 2207.379,
+      "off": 11.551,
+      "on": 10.968,
+      "manager": 78.692,
+      "search": 13.292,
+      "commit": [
+        0.645,
+        1.173
+      ],
+      "typing": [
+        1.526,
+        2.981
+      ],
+      "rss": [
+        267.69,
+        267.69,
+        267.69,
+        267.69
+      ]
+    },
+    {
+      "n": 100000,
+      "insert": 2055.584,
+      "read": 1345.471,
+      "index": 738.061,
+      "rss_delta": 134.0,
+      "exact": [
+        0.0756,
+        0.0884
+      ],
+      "approx": [
+        0.0784,
+        0.093
+      ],
+      "update": 0.682,
+      "export": 762.453,
+      "import": 5987.385,
+      "off": 12.472,
+      "on": 10.966,
+      "manager": 222.959,
+      "search": 19.245,
+      "commit": [
+        0.632,
+        0.982
+      ],
+      "typing": [
+        1.613,
+        3.21
+      ],
+      "rss": [
+        360.86,
+        360.88,
+        360.89,
+        360.91
+      ]
+    }
+  ],
+  "long_paragraph_ms_and_MiB": {
+    "bypass": {
+      "n": 100,
+      "insert": 8.073,
+      "read": 4.178,
+      "index": 1.492,
+      "rss_delta": 0.3,
+      "exact": [
+        0.0774,
+        0.0818
+      ],
+      "approx": [
+        0.0492,
+        0.1011
+      ],
+      "update": 0.689,
+      "export": 0.695,
+      "import": 2.576,
+      "off": 11.385,
+      "on": 10.943,
+      "manager": 19.22,
+      "search": 3.291,
+      "commit": [
+        7.041,
+        15.566
+      ],
+      "typing": [
+        11.164,
+        24.565
+      ],
+      "rss": [
+        132.33,
+        133.3,
+        136.5,
+        137.54
+      ]
+    },
+    "no_wrap": {
+      "n": 100,
+      "insert": 4.393,
+      "read": 3.007,
+      "index": 1.085,
+      "rss_delta": 0.3,
+      "exact": [
+        0.0769,
+        0.0805
+      ],
+      "approx": [
+        0.0996,
+        0.1047
+      ],
+      "update": 0.896,
+      "export": 1.131,
+      "import": 5.089,
+      "off": 12.1,
+      "on": 11.698,
+      "manager": 25.401,
+      "search": 5.481,
+      "commit": [
+        10.826,
+        33.007
+      ],
+      "typing": [
+        23.989,
+        67.493
+      ],
+      "rss": [
+        132.35,
+        134.43,
+        135.16,
+        136.67
+      ]
+    },
+    "active": {
+      "n": 100,
+      "insert": 4.298,
+      "read": 2.99,
+      "index": 1.042,
+      "rss_delta": 0.3,
+      "exact": [
+        0.0773,
+        0.0817
+      ],
+      "approx": [
+        0.1015,
+        0.1067
+      ],
+      "update": 0.894,
+      "export": 1.063,
+      "import": 5.251,
+      "off": 1.84,
+      "on": 11.42,
+      "manager": 25.45,
+      "search": 3.209,
+      "commit": [
+        8.639,
+        27.394
+      ],
+      "typing": [
+        13.451,
+        41.946
+      ],
+      "rss": [
+        132.82,
+        135.45,
+        136.54,
+        137.35
+      ]
+    }
+  },
+  "virtual_warm_seconds": {
+    "empty": [
+      1.308829,
+      1.392086,
+      1.395695,
+      1.373249
+    ],
+    "active": [
+      1.332023,
+      1.404423,
+      1.392417,
+      1.413132
+    ]
+  }
+}

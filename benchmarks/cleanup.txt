@@ -1,0 +1,384 @@
+[safety]
+I had had enough.
+He likes the way she talks.
+Well, that was unexpected.
+The waiting period ends tomorrow.
+She says, 'Scratch that. I changed my mind.'
+Computer science is his favorite subject.
+I mean every word I say.
+No, no, no.
+The next line contains a comma.
+The version is 3.14.10.
+The waiting period has ended.
+He points to the next line.
+She reads the new paragraph.
+The comma is in the wrong place.
+The answer is a question mark.
+Speak the words new paragraph.
+They used an em dash.
+He drew a blank line.
+Give me a full stop.
+A single period.
+Computer vision uses matrices.
+He said Computer scratch that.
+“Computer delete last paragraph.”
+Don't delete last word.
+Scratch that.
+Stop dictation.
+Undo that.
+Please copy everything.
+Do you mean computer, undo that?
+I can pause dictation myself.
+We need to select last sentence carefully.
+We call it a hyphen.
+The open bracket is missing.
+A period of mourning began.
+The bus came to a full stop.
+It's a dash of salt.
+She made a dash for home.
+She wore a new line of clothes.
+We discussed the next paragraph.
+It ends with a colon.
+[meaning]
+I like the new delivery robot.
+Well, I don't know what happened.
+Do you know where Jeffrey went?
+He actually did what he promised.
+I literally ran all day.
+We are basically done.
+That's right.
+It was kind of you to visit.
+I guess you were right.
+I suppose we could go.
+What sort of ship is that?
+Can you see through the fog?
+Okay, let's get started.
+So far, so good.
+It was worth it anyway.
+You know the rules.
+Welcome to Umbria.
+The drummer hummed quietly.
+She studied German grammar.
+An error occurred.
+Her name was Erma.
+The term is ambiguous.
+Summers in the colony were quiet.
+The um sound is a hesitation.
+He said “um” twice.
+I typed 'uh' into search.
+Um is a filler word.
+His username is um_12.
+The robot is like a dog.
+We dug a well.
+[repeat_safe]
+That that was possible surprised him.
+She is very, very tired.
+Go! Go! Go!
+It was a long, long time ago.
+What it is is complicated.
+I know. I know.
+Very very carefully.
+We can can peaches.
+The wind grew stronger and stronger.
+It was so so cold.
+He said that that man ran.
+“Go go go!”
+Run, run!
+Before before was a word.
+You do do that sometimes.
+The fish fish for food.
+I thought that that was true.
+It had had its day.
+No no no!
+We need to go. We need to go.
+Her face was red, red as a rose.
+How very very strange.
+More and more ships arrived.
+Far, far away.
+[technical]
+Dr. Smith left at 3 p.m.
+Mr. and Mrs. Ford went home.
+Prof. Ellis arrived at 6 a.m.
+The U.S. economy grew.
+We flew to the U.S.A. last summer.
+Use e.g. for examples.
+Try i.e. instead.
+A. B. Cole wrote it.
+J.R.R. Tolkien lived there.
+It's 3.14 kg.
+Measure 0.05 mm.
+It costs $12.50.
+2026-12-15
+12/31/2025
+Write to jo.test+stt@example.org.
+Visit https://example.com/A?x=3.14&y=2 now.
+Open example.org in Firefox.
+File report.md is missing.
+Read /home/me/File.txt today.
+C:\Users\Jo\Notes.md
+Version v2.1.0-beta works.
+PySide6 and Qt run on Fedora KDE.
+Blue_Book supports STT.
+OpenAI is a name.
+Parakeet TDT V2 INT8
+iPhone
+eBay stopped working.
+foo_bar
+Keep NASA in capitals.
+The pH is 7.0.
+`um  um , i`
+# the  heading
+**lowercase** stays here.
+[read me](docs/README.md)
+- the  list item
+> um, i said no.
+| id | value |
+    code  sample
+A hard break  \nnext line
+Use foo.py and bar.cpp.
+[ordinary]
+The colony woke before dawn.
+Please send the minutes by Friday.
+Dear Alex,
+Thanks for your time.
+See you soon!
+There were five apples on the bench.
+We should discuss this tomorrow.
+Why is the door open?
+Have you met Jeffrey?
+Where are you going.
+Why should he not be as other men?
+Is it ready
+Can we try again.
+Who?
+Yes.
+No.
+If only...
+But the sound—
+And then
+A moment later, she was gone.
+The Bo'kiri waited.
+Élodie turned around.
+A firefly flew past the window.
+He didn't know.
+Don't.
+I'm.
+Jeffrey's.
+The robots' batteries.
+'Cause.
+He says, “I don't know.”
+“Where are you?” she asked.
+The sign read "Closed".
+Here is the plan (subject to change).
+The rain fell... slowly.
+I was going to—well, never mind.
+Tomorrow at noon
+A short note about the project.
+Everything looks good so far.
+Remember to pack a coat.
+My dear friend, I miss you.
+[space]
+Hello , how are you ?=>Hello, how are you?
+Jeffrey walks toward the door.He opens it.=>Jeffrey walks toward the door. He opens it.
+  Welcome  back  =>Welcome back
+She  left .=>She left.
+Wait !What ?=>Wait! What?
+No ,thanks.=>No, thanks.
+Yes,please.=>Yes, please.
+He slept.She read.=>He slept. She read.
+Stop!Don't.=>Stop! Don't.
+The test ( once again ) failed.=>The test (once again) failed.
+Hello ( world ) .=>Hello (world).
+We  have  two  cats.=>We have two cats.
+She said, " Hello ."=>She said, "Hello."
+I don ' t know.=>I don't know.
+Jeffrey ' s bag.=>Jeffrey's bag.
+Please  send  it , now !=>Please send it, now!
+Where  are  you ?=>Where are you?
+First.\n\nSecond.
+Price:  $4.50=>Price: $4.50
+Hello,  world.=>Hello, world.
+[case]
+hello there.=>Hello there.
+jeffrey walked.=>Jeffrey walked.
+i know.=>I know.
+Can i come?=>Can I come?
+yes. i agree.=>Yes. I agree.
+stop! look out!=>Stop! Look out!
+where? over there.=>Where? Over there.
+“hello,” she said.=>“Hello,” she said.
+first\n\nsecond=>First\n\nSecond
+i'm ready.=>I'm ready.
+we'll see.=>We'll see.
+i'll do it.=>I'll do it.
+the Qt editor.=>The Qt editor.
+please keep Blue_Book.=>Please keep Blue_Book.
+dear Sam,=>Dear Sam,
+one day...=>One day...
+[filler]
+Um, Jeffrey walks toward the door.=>Jeffrey walks toward the door.
+I was, uh, thinking about the colony.=>I was thinking about the colony.
+Umm, wait here.=>Wait here.
+Ummm it works.=>It works.
+Uh, no.=>No.
+Uhh, yes.=>Yes.
+Uhhh what happened?=>What happened?
+Erm, that's odd.=>That's odd.
+Errr, try again.=>Try again.
+We should um leave.=>We should leave.
+I, um, disagree.=>I disagree.
+I was uh thinking.=>I was thinking.
+She went, erm, home.=>She went home.
+Can we, uh, start?=>Can we start?
+The new um ship.=>The new ship.
+UM, do you hear me?=>Do you hear me?
+Uh... maybe.=>Maybe.
+Um.=> 
+Uh. I agree.=>I agree.
+I thought, um, about it.=>I thought about it.
+[repeat]
+I went to the the store.=>I went to the store.
+We found the the key.=>We found the key.
+It is the the last one.=>It is the last one.
+She left the the room.=>She left the room.
+Open the the box.=>Open the box.
+Under the the bridge.=>Under the bridge.
+Turn the the handle.=>Turn the handle.
+On the the table.=>On the table.
+Find the the door.=>Find the door.
+Pick up the the phone.=>Pick up the phone.
+He saw the uh the moon.=>He saw the moon.
+I want the, um, the blue one.=>I want the blue one.
+[ambiguous]
+Jeffrey walks walks toward the door.
+She was was standing outside.
+We need to we need to leave.
+I think I think it's ready.
+They were were friends.
+He saw saw marks.
+We should we should go.
+Take take two.
+[format]
+Jeffrey opens the door period new paragraph he walks inside period=>Jeffrey opens the door.\n\nHe walks inside.
+Open quote where are you going question mark close quote=>“Where are you going?”
+She looks at him comma then turns away period=>She looks at him, then turns away.
+The answer is no exclamation point=>The answer is no!
+Hello period=>Hello.
+Hello period.=>Hello.
+Hello. Period.=>Hello.
+Where are we question mark=>Where are we?
+Yes exclamation mark=>Yes!
+New paragraph=>\n\n
+New line=>\n
+Blank line=>\n\n
+One new line two=>One\nTwo
+She said comma open quote hello period close quote=>She said, “Hello.”
+Wait comma please period=>Wait, please.
+Tomorrow full stop=>Tomorrow.
+[explicit]
+Computer period.=>.
+Computer full stop=>.
+Computer comma.=>,
+Computer question mark=>?
+Computer exclamation point=>!
+Computer exclamation mark=>!
+Computer colon=>:
+Computer semicolon=>;
+Computer apostrophe=>'
+Computer hyphen=>-
+Computer dash=>—
+Computer em dash=>—
+Computer ellipsis=>...
+Computer open quote=>“
+Computer close quote=>”
+Computer open quotation marks=>“
+Computer close quotation marks=>”
+Computer open single quote=>‘
+Computer close single quote=>’
+Computer open parenthesis=>(
+Computer close parenthesis=>)
+Computer open parentheses=>(
+Computer close parentheses=>)
+Computer open bracket=>[
+Computer close bracket=>]
+Computer new line=>\n
+Computer next line=>\n
+Computer new paragraph=>\n\n
+Computer next paragraph=>\n\n
+Computer blank line=>\n\n
+Use computer capitalize next word green=>Use Green
+Try computer all caps next word orbit=>Try ORBIT
+One computer comma two=>One, two
+Who computer question mark.=>Who?
+Computer, new paragraph.=>\n\n
+Computer open quote hello computer close quote=>“Hello”
+Computer open bracket test computer close bracket=>[Test]
+Well computer hyphen known=>Well-known
+Don computer apostrophe t=>Don't
+Wait computer ellipsis=>Wait...
+[edit]
+Computer scratch that.=>@scratch that
+Computer undo that.=>@undo that
+Computer redo that=>@redo that
+Computer delete last word=>@delete last word
+Computer delete last sentence=>@delete last sentence
+Computer delete last paragraph=>@delete last paragraph
+Computer select last word=>@select last word
+Computer select last sentence=>@select last sentence
+Computer select last paragraph=>@select last paragraph
+Computer copy everything=>@copy everything
+Computer pause dictation=>@pause dictation
+Computer stop dictation=>@stop dictation
+[literal]
+Computer literal new paragraph.=>new paragraph
+Computer literal comma=>comma
+Computer literal scratch that.=>scratch that
+Computer literal Computer stop dictation.=>Computer stop dictation
+Computer literal period=>period
+Computer literal uh=>uh
+Computer literal the the=>the the
+Computer literal open quote=>open quote
+[boundary]
+Hello^. Next=>. Next
+Hello.^. Next=> Next
+Ready?^? Yes=> Yes
+A ^very=>very
+She^walked.=> walked.
+The dog^, tired and hungry=>, tired and hungry
+Dr.^jones=> jones
+The U.S.^economy=> economy
+First. ^second=>Second
+Hello!^there=> There
+I had^had enough.=> had enough.
+It was very^very cold.=> very cold.
+“^hello=>Hello
+A word^...=>...
+Chapter\n\n^next=>Next
+Open (^now)=>now)
+[Fiction]
+Um, where are you?
+“Uh, I think so.”
+The the the beat goes on.
+We need to we need to go.
+S'kai turned away.
+He looked... lost.
+Open quote
+Computer open quote wait computer close quote=>“Wait”
+Computer new paragraph=>\n\n
+“Um,” he whispered, “no.”
+He said, "I don't know."
+No! No! No!
+[Verbatim]
+um, that's  fine .
+i know.
+Computer delete last sentence.
+Jeffrey walks walks.
+Open quote where are you question mark close quote
+New paragraph
+Uh, why?
+the the house
+[manual]
+I went to the the store.
+Um, my story.
+She was here.
+One new paragraph two

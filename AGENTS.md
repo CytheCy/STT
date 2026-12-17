@@ -1,0 +1,13 @@
+# STT engineering conventions
+
+- Inspect the workspace and preserve existing functionality and user changes. Read the roadmap and architecture before changing module boundaries. Work within the requested stage.
+- Keep normal operation offline. No telemetry, remote inference, automatic network checks or account requirements. Keep documents, recordings, corrections and personal vocabulary private. Never log their contents. Require explicit user consent for microphone access. Make listening state visible and easy to stop.
+- Support ordinary CPU-only machines. Query device capabilities at runtime. Keep optional acceleration and platform integrations isolated. Avoid host-specific paths, display assumptions, device names and privileged access.
+- Use a project virtual environment, pyproject.toml and minimal justified dependencies. Do not change system Python packages. Preserve both launch paths.
+- Keep Qt object access on its owning thread. Use system fonts, palettes, accessible controls, local shortcuts and scalable icons. Check light, dark, small-window and high-DPI layouts. Keep DSP, model inference and expensive storage operations outside timing-sensitive callbacks.
+- Bound queues and rolling histories, propagate errors and overload, preserve sample continuity and document audio ownership. Release streams, workers and temporary storage on shutdown. Keep inference independent of the recorder and GUI.
+- Preserve Unicode and Markdown source, safe replacement and crash recovery. Keep machine-specific state separate from portable preferences. Use XDG storage outside the repository.
+- Add deterministic pytest and pytest-qt regression tests for behavior changes and failure paths. Run the offscreen suite and native Wayland tests when available. Use isolated synthetic devices for automated audio testing. Distinguish simulation from authorized physical tests.
+- Rerun relevant benchmarks before performance claims. Record methods, environment, results and remaining limitations. Keep user instructions, architecture, tests and launch scripts consistent.
+- Keep Stage 2 production recognition on the verified CPU Parakeet V2 INT8 and Silero distribution. Change release pins only with verified asset hashes, source attribution, compatibility tests and fresh recognition benchmarks. Keep model files and private WAVs outside the repository.
+- Run the real integration suite with the official fixture as described in docs/recognition_benchmarks.md. Score direct and segmented output separately. Report real-time, accelerated and simulated tests distinctly. Keep benchmark transcripts out of ordinary logs.

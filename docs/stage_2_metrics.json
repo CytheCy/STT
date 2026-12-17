@@ -1,0 +1,227 @@
+{
+  "clean12": [
+    {
+      "threads": 1,
+      "load": 1.824883533990942,
+      "peak_mib": 1508.390625,
+      "direct": {
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 5.4460587988724,
+        "cpu_cores": 0.9944049419960894,
+        "rtf": 0.12194471959980799,
+        "decode_calls": 12,
+        "median_p95": [
+          0.31758421449922025,
+          0.9739760824973924
+        ],
+        "references": 12,
+        "words": 104,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "punctuation_sites": 25,
+        "punctuation": 0.6,
+        "matched": 104,
+        "capitalization": 0.9711538461538461
+      },
+      "stream": {
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 5.385929991782177,
+        "cpu_cores": 0.9936384193937806,
+        "rtf": 0.1205983532105934,
+        "decode_calls": 14,
+        "median_p95": [
+          0.2861550884845201,
+          0.9109119099361123
+        ],
+        "references": 12,
+        "words": 104,
+        "errors": 1,
+        "wer": 0.009615384615384616,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "punctuation_sites": 24,
+        "punctuation": 0.6666666666666666,
+        "matched": 103,
+        "capitalization": 0.9805825242718447
+      }
+    },
+    {
+      "threads": 2,
+      "load": 1.8389045130461454,
+      "peak_mib": 1545.75,
+      "direct": {
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 4.620959680934902,
+        "cpu_cores": 3.710996182189275,
+        "rtf": 0.10346961966152425,
+        "decode_calls": 12,
+        "median_p95": [
+          0.31394772898056544,
+          0.7135002982977311
+        ],
+        "references": 12,
+        "words": 104,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "punctuation_sites": 25,
+        "punctuation": 0.6,
+        "matched": 104,
+        "capitalization": 0.9711538461538461
+      },
+      "stream": {
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 4.642098039854318,
+        "cpu_cores": 3.797920202812713,
+        "rtf": 0.10394293648501539,
+        "decode_calls": 14,
+        "median_p95": [
+          0.3012228659936227,
+          0.5684293662547133
+        ],
+        "references": 12,
+        "words": 104,
+        "errors": 1,
+        "wer": 0.009615384615384616,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "punctuation_sites": 24,
+        "punctuation": 0.6666666666666666,
+        "matched": 103,
+        "capitalization": 0.9805825242718447
+      }
+    },
+    {
+      "threads": 4,
+      "load": 2.091210509010125,
+      "peak_mib": 1536.15234375,
+      "direct": {
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 4.173872972081881,
+        "cpu_cores": 9.079702300833839,
+        "rtf": 0.09345873557794239,
+        "decode_calls": 12,
+        "median_p95": [
+          0.2573813814960886,
+          0.6883394919132114
+        ],
+        "references": 12,
+        "words": 104,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "punctuation_sites": 25,
+        "punctuation": 0.6,
+        "matched": 104,
+        "capitalization": 0.9711538461538461
+      },
+      "stream": {
+        "clips": 12,
+        "duration": 44.6600625,
+        "seconds": 4.458671578904614,
+        "cpu_cores": 9.080305232067897,
+        "rtf": 0.09983576666299143,
+        "decode_calls": 14,
+        "median_p95": [
+          0.22766694749589078,
+          0.68805530766258
+        ],
+        "references": 12,
+        "words": 104,
+        "errors": 1,
+        "wer": 0.009615384615384616,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "punctuation_sites": 24,
+        "punctuation": 0.6666666666666666,
+        "matched": 103,
+        "capitalization": 0.9805825242718447
+      }
+    }
+  ],
+  "speakers80_concurrent": {
+    "threads": 1,
+    "load": 2.598789981973823,
+    "peak_mib": 1579.29296875,
+    "direct": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 204.97004392236704,
+      "cpu_cores": 0.9950188301771865,
+      "rtf": 0.2799849864074634,
+      "decode_calls": 80,
+      "median_p95": [
+        1.9945426229969598,
+        5.947995270622778
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 33,
+      "wer": 0.017469560614081524,
+      "substitutions": 28,
+      "deletions": 2,
+      "insertions": 3,
+      "matched": 1859
+    },
+    "stream": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 200.66666902625002,
+      "cpu_cores": 0.9943984902440233,
+      "rtf": 0.2741066622448755,
+      "decode_calls": 117,
+      "median_p95": [
+        1.3440158889861777,
+        4.108027634187597
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    }
+  },
+  "speakers80_final": {
+    "threads": 1,
+    "load": 1.9027447620173916,
+    "peak_mib": 1449.19140625,
+    "stream": {
+      "clips": 80,
+      "duration": 732.075125,
+      "seconds": 89.40720445406623,
+      "cpu_cores": 0.9963788442772251,
+      "rtf": 0.12212845567463618,
+      "decode_calls": 117,
+      "median_p95": [
+        0.5831799120060168,
+        1.6242368813604116
+      ],
+      "references": 80,
+      "words": 1889,
+      "errors": 36,
+      "wer": 0.019057702488088937,
+      "substitutions": 29,
+      "deletions": 2,
+      "insertions": 5,
+      "matched": 1858
+    }
+  }
+}

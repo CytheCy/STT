@@ -1,0 +1,17 @@
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+*.onnx
+*.tar.bz2
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.pcm
+*.sqlite
+*.sqlite-*
