@@ -73,6 +73,7 @@ class Model:
     license: str = "CC BY 4.0"
     language: str = "English"
     timeout_ms: int = 90000
+    contextual: bool = False
 
     @property
     def label(self):
@@ -160,6 +161,78 @@ for family, title, base, variants in [
         )
 
 
+# Both exports use the same byte-level BPE assets. Keep verified bundles flat.
+TOKENIZER = {
+    "merges.txt": (1671853, "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"),
+    "tokenizer_config.json": (
+        12487,
+        "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+    ),
+    "vocab.json": (2776833, "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"),
+}
+QWEN_FILES = {
+    "qwen-06": {
+        **TOKENIZER,
+        **{
+            "conv_frontend.onnx": (
+                44148281,
+                "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e",
+            ),
+            "decoder.int8.onnx": (
+                755914231,
+                "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771",
+            ),
+            "encoder.int8.onnx": (
+                182491662,
+                "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9",
+            ),
+        },
+    },
+    "qwen-17": {
+        **TOKENIZER,
+        **{
+            "conv_frontend.onnx": (
+                48080441,
+                "3cb27a9fe94d95c938e476f2012b21aba2ec0bfceef33b0e58acd208946bafdd",
+            ),
+            "decoder.int8.onnx": (
+                2037458645,
+                "c43c853fa6e97d08365cb8a5502b360b595cd43c00dc60e4d8ca7cc18cad460b",
+            ),
+            "encoder.int8.onnx": (
+                314222162,
+                "a5deedae034ece715de8ed204378d8c77f889af3a60c2566581135e84cced7cd",
+            ),
+        },
+    },
+}
+QWEN_ARCHIVE = "sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.tar.bz2"
+QWEN_LARGE = "https://huggingface.co/thieunv-asilla/sherpa-onnx-qwen3-asr-1.7B-int8/resolve/69eb686fd94a4a865bb5340a3d6ac0d7f1fec0d5/"
+CATALOG["qwen-06"] = Model(
+    "Qwen3-ASR 0.6B",
+    "INT8",
+    QWEN_ARCHIVE,
+    878702423,
+    "393f8a14e2f5fb96746aaab342997a40641001fbd5bf9592a080a8329178ee96",
+    BASE + QWEN_ARCHIVE,
+    license="Apache-2.0",
+    language="English · forced",
+    contextual=True,
+)
+CATALOG["qwen-17"] = Model(
+    "Qwen3-ASR 1.7B",
+    "INT8",
+    "",
+    sum(size for size, _ in QWEN_FILES["qwen-17"].values()),
+    # SHA-256 of json.dumps(payload, sort_keys=True), excluding shared VAD.
+    "66681f3b4100be32046b0fa1f4a7c2a0c8560755318b004fd105784cc2677ae7",
+    QWEN_LARGE,
+    license="Apache-2.0",
+    language="English · forced",
+    contextual=True,
+)
+
+
 def bridge():
     return data_dir() / "runtime" / "whisper-1.9.6.so"
 
@@ -208,6 +281,8 @@ def remove(key):
 
 
 def files(key):
+    if key in QWEN_FILES:
+        return {**QWEN_FILES[key], VAD: FILES[VAD]}
     if key == DEFAULT:
         return FILES
     if key == "parakeet-v3":
@@ -271,10 +346,14 @@ def download(folder, progress, key):
         raise ValueError("Import this local quantization from a folder.")
     from urllib.request import urlopen
 
-    for name, size, digest, url in [
-        (spec.filename, spec.size, spec.digest, spec.url),
-        (VAD, *FILES[VAD], BASE + VAD),
-    ]:
+    assets = [(spec.filename, spec.size, spec.digest, spec.url)]
+    if key == "qwen-17":
+        assets = [
+            (name, *meta, spec.url + ("tokenizer/" if name in TOKENIZER else "") + name)
+            for name, meta in QWEN_FILES[key].items()
+        ]
+    assets.append((VAD, *FILES[VAD], BASE + VAD))
+    for name, size, digest, url in assets:
         progress(name, 0)
         with urlopen(url, timeout=15) as src, (folder / name).open("wb") as out:
             transfer(src, name, size, digest, progress, out)
@@ -287,6 +366,8 @@ def populate(source, target, progress, key):
     if source.is_dir():
         for name, meta in files(key).items():
             file = source / name
+            if spec.contextual and name in TOKENIZER and not file.exists():
+                file = source / "tokenizer" / name
             if not file.is_file() or file.is_symlink():
                 raise ValueError(f"Missing regular file {name}")
             with file.open("rb") as src, (target / name).open("xb") as out:
@@ -310,7 +391,12 @@ def unpack(source, target, progress, spec, payload):
         with tarfile.open(fileobj=archive, mode="r|bz2") as tar:
             for member in tar:
                 name = Path(member.name).name
-                if name in payload and member.name == f"{package}/{name}" and member.isfile():
+                subdir = "tokenizer/" if spec.contextual and name in TOKENIZER else ""
+                if (
+                    name in payload
+                    and member.name == f"{package}/{subdir}{name}"
+                    and member.isfile()
+                ):
                     with tar.extractfile(member) as src, (target / name).open("xb") as out:
                         transfer(src, name, *payload[name], progress, out)
 

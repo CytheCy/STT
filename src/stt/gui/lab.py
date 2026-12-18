@@ -41,6 +41,7 @@ from stt.settings import RANGES
 
 from .dictation import Phase
 from .jobs import run
+from .lab_context import ContextControls
 from .lab_pipeline import Comparison, LabSpeech, command_report, commands, index
 from .lab_results import Results, button, label, number, plain, populate, rate, row, table
 from .phrases import selected
@@ -257,6 +258,7 @@ class Lab(QDialog):
             cb = self.books[key] = QCheckBox(b.name.replace("&", "&&"))
             cb.setChecked(key in win.vocabulary.active())
             layout.addWidget(cb)
+        self.context = ContextControls(self, layout)
         self.names = QLineEdit()
         self.names.setPlaceholderText("Additional proper names, separated by commas")
         self.names.setAccessibleName("Additional proper names")
@@ -513,6 +515,21 @@ class Lab(QDialog):
         self.selected = self.active()
         self.settings.options.update({key: s.value() for key, s in self.options.items()})
         self.settings.options["model"] = self.model.currentData()
+        spec = models.CATALOG[self.model.currentData()]
+        self.study_terms = ()
+        self.settings.options.pop("vocabulary", None)
+        if self.context.enabled.isChecked() and (
+            spec.contextual or (self.batch and self.batch["paired"])
+        ):
+            context = self.context.snapshot()
+            if not context or not context.entries or self.settings.options["maximum"] > 15:
+                self.status.setText(
+                    "Check the vocabulary preview and use a maximum segment of 15 seconds or less."
+                )
+                return
+            self.study_terms = context.entries
+            if spec.contextual and (not self.batch or self.batch["prompt"]):
+                self.settings.options["vocabulary"] = context.entries
         self.d.profile_override = self.profile.currentText()
         self.d.edit.clear()
         self.command = passage if mode == COMMAND else ""
@@ -540,7 +557,8 @@ class Lab(QDialog):
             self.busy = False
             self.refresh()
             return
-        self.comparison = Comparison(self.d, self.idx, self.selected, self.command)
+        self.post_books = self.selected if self.context.post.isChecked() else set()
+        self.comparison = Comparison(self.d, self.idx, self.post_books, self.command)
         self.record = None
         self.results.record = None
         if not source:
@@ -553,6 +571,10 @@ class Lab(QDialog):
             profile=self.d.session_profile,
             configuration=dict(
                 self.d.opts,
+                post_vocabulary=self.context.post.isChecked(),
+                context_limit=self.context.limit.value(),
+                context_strategy=self.context.strategy.currentText(),
+                context_seconds=self.context.elapsed if self.study_terms else 0,
                 books=sorted(self.catalog[0][i].name for i in self.selected),
                 policy=self.d.policy.dump(),
                 approximate=self.settings.get("approximate"),
@@ -649,6 +671,10 @@ class Lab(QDialog):
             self.trace("direct", elapsed)
         if elapsed >= 0 and self.position < len(self.audio) and self.d.loaded:
             length = (60 if not self.batch and len(self.audio) <= 60 * 64000 else 30) * 64000
+            if self.study_terms:
+                length = 15 * 64000
+            elif models.CATALOG[self.model.currentData()].contextual:
+                length = 30 * 64000
             block = self.audio[self.position : self.position + length]
             self.position += len(block)
             self.status.setText(f"Direct recognition · block {len(self.direct_parts) + 1}")
@@ -659,6 +685,15 @@ class Lab(QDialog):
         texts = c.snapshot()
         if elapsed >= 0 and self.position == len(self.audio):
             texts["A"] = " ".join(self.direct_parts)
+        if self.study_terms:
+            r["study_terms"] = self.study_terms
+            if self.context.post.isChecked() and not self.command and not r["guide"]:
+                from functools import partial
+
+                match = partial(
+                    self.idx[1].match, texts["B"], books=self.post_books, profile=r["profile"]
+                )
+                texts["V"] = run(self, "Comparing literal vocabulary", match).text
         r["direct_blocks"] = len(self.direct_parts)
         if self.d.runtime_version:
             r["configuration"]["runtime_version"] = self.d.runtime_version
@@ -763,7 +798,7 @@ class Lab(QDialog):
         item = self.one()
         if not item:
             return
-        if self.model.count() < 2 or not item[3]:
+        if (self.model.count() < 2 and not self.context.enabled.isChecked()) or not item[3]:
             self.status.setText(
                 "Select a session saved with audio and install at least two models."
             )
@@ -771,6 +806,21 @@ class Lab(QDialog):
         indices = choose_models(self, self.model)
         if not indices:
             return
+        plan = []
+        for i in indices:
+            plan.append((i, False))
+            if (
+                self.context.enabled.isChecked()
+                and models.CATALOG[self.model.itemData(i)].contextual
+            ):
+                plan.append((i, True))
+        if any(prompt for _, prompt in plan):
+            c = self.context.snapshot()
+            if not c or not c.entries or self.options["maximum"].value() > 15:
+                self.status.setText(
+                    "Check the vocabulary preview and use a maximum segment of 15 seconds or less."
+                )
+                return
         loaded = self.job(self.store.load, item[0])
         if not loaded or not loaded[1]:
             return
@@ -784,18 +834,24 @@ class Lab(QDialog):
         self.audio = audio
         self.d.unload()
         self.batch = dict(
-            original=self.model.currentIndex(), remaining=indices, source=record, records=[]
+            original=self.model.currentIndex(),
+            remaining=plan,
+            source=record,
+            records=[],
+            paired=any(p for _, p in plan),
         )
         self.next_model()
 
     def next_model(self):
-        self.model.setCurrentIndex(self.batch["remaining"].pop(0))
+        index, self.batch["prompt"] = self.batch["remaining"].pop(0)
+        self.model.setCurrentIndex(index)
         self.begin(self.batch["source"])
         if not self.busy:
             self.cancel_test()
             self.status.setText("Cannot compare this session. Check the reference and model.")
         else:
-            self.status.setText("Replaying · " + self.model.currentText())
+            suffix = " · with context" if self.batch["prompt"] else ""
+            self.status.setText("Replaying · " + self.model.currentText() + suffix)
 
     def cancel_test(self):
         if self.scoring is not None:

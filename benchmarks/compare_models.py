@@ -73,6 +73,12 @@ async def run(args):
     path = path_for(key)
     opts = dict(SPEECH, threads=args.threads)
     engine = create(key, args.threads)
+    if getattr(args, "context", False):
+        if not args.annotated:
+            raise ValueError("Use the fixed context with --annotated")
+        from provider_summary import NAMES
+
+        engine.set_vocabulary((*NAMES, "Crem", "Blue_Book", "Drawlly"))
     start = perf_counter()
     await engine.load(path)
     vad = detector(path, opts)
@@ -111,6 +117,7 @@ async def run(args):
                 pending = result.pending
             row = dict(
                 model=key,
+                contextual=getattr(args, "context", False),
                 threads=args.threads,
                 init=init,
                 group=g,
@@ -135,5 +142,6 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--screen", type=int)
     parser.add_argument("--annotated", action="store_true")
+    parser.add_argument("--context", action="store_true")
     os.umask(0o077)
     asyncio.run(run(parser.parse_args()))

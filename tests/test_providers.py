@@ -25,9 +25,12 @@ def test_registration(key):
     assert engine.key == key and engine.model == models.CATALOG[key]
     caps = engine.capabilities()
     assert {"final", "en", "cpu"} <= caps
-    assert not caps.intersection(("streaming", "confidence", "vocabulary"))
-    assert ("force_language" in caps) == (engine.model.provider == "whisper.cpp")
-    assert ("word_onsets" in caps) == (engine.model.provider == "sherpa-onnx")
+    if key in ("qwen-06", "qwen-17"):
+        assert caps == {"final", "en", "cpu", "force_language", "vocabulary"}
+    else:
+        assert not caps.intersection(("streaming", "confidence", "vocabulary"))
+        assert ("force_language" in caps) == (engine.model.provider == "whisper.cpp")
+        assert ("word_onsets" in caps) == (engine.model.provider == "sherpa-onnx")
     assert models.files(key)[models.VAD] == models.FILES[models.VAD]
     assert models.status(models.path_for(key), key)
     assert not engine.engine

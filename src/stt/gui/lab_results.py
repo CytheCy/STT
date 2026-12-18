@@ -95,6 +95,7 @@ STAGES = {
     "A": "A · Direct",
     "original": "Raw segments",
     "B": "B · Segmented",
+    "V": "Segmented + vocabulary only",
     "C": "C · Cleanup only",
     "Personal": "Cleanup + personal",
     "Project": "Cleanup + project",
@@ -247,7 +248,7 @@ class Results(QWidget):
         score = r["scores"].get(stage, {})
         self.text.setPlainText(r["texts"][stage])
         if stage == "A" and r.get("direct_blocks", 0) > 1:
-            self.text.setToolTip("Direct recognition in contiguous 30-second blocks")
+            self.text.setToolTip("Direct recognition in contiguous blocks")
         else:
             self.text.setToolTip("")
         summary = "No independent text score"
@@ -316,6 +317,11 @@ class Results(QWidget):
                     ],
                 ]
             )
+            if b := score.get("bias"):
+                for key in ("precision", "recall", "f1", "false_per_word", "ordinary_wer"):
+                    rows.append(
+                        [key.replace("_", " ").capitalize(), rate(b[key]), "Context evaluation"]
+                    )
             for k in ("punctuation", "sentences"):
                 p = score[k]
                 rows.append(

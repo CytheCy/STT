@@ -23,6 +23,8 @@ async def serve():
     key = opts.get("model", DEFAULT)
     spec = CATALOG[key]
     engine = create(key, opts["threads"]) if "model" in opts else Parakeet(opts["threads"])
+    if opts.get("vocabulary"):
+        engine.set_vocabulary(opts["vocabulary"])
     path = Path(path).resolve()
     start = perf_counter()
     await engine.load(path)

@@ -234,6 +234,11 @@ def build_report(record, audio, timings, clipped):
                     record["reference"], hyp, record["terms"], record["names"], alignment=True
                 )
             record["scores"][stage] = dict(cache[hyp])
+        if record.get("study_terms"):
+            from .context import bias
+
+            for stage, s in record["scores"].items():
+                s["bias"] = bias(record["reference"], texts[stage], record["study_terms"], s)
         if "D" in record["scores"]:
             effects(record)
         origins(record)

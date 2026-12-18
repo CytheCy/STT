@@ -66,6 +66,9 @@ class OfflineProvider:
         await self.cancel()
         self.engine = None
 
+    def _options(self):
+        return ()
+
     async def submit(self, audio, start_frame, session="", segment=0):
         if self.engine is None:
             raise RecognitionError("Model is unloaded")
@@ -82,6 +85,7 @@ class OfflineProvider:
                 start_frame,
                 session,
                 segment,
+                *self._options(),
             )
         except Exception as exc:
             raise RecognitionError(f"{self.model.label} could not process a phrase.") from exc
@@ -120,6 +124,63 @@ class Parakeet(OfflineProvider):
         )
 
 
+class Qwen(OfflineProvider):
+    def __init__(self, threads, key, vocabulary=()):
+        super().__init__(threads, key)
+        self.set_vocabulary(vocabulary)
+
+    def capabilities(self):
+        return frozenset({"en", "cpu", "final", "force_language", "vocabulary"})
+
+    def _options(self):
+        return (self.hotwords,)
+
+    def set_vocabulary(self, entries):
+        from .context import MAX_ENTRIES, prepare
+
+        try:
+            context = prepare(entries, limit=MAX_ENTRIES)
+            if context.entries != tuple(entries):
+                raise ValueError
+        except (TypeError, ValueError):
+            raise RecognitionError("Invalid or oversized Qwen vocabulary") from None
+        self.hotwords = context.csv
+
+    def _load(self, path):
+        import sherpa_onnx
+
+        validate(path, key=self.key)
+        return sherpa_onnx.OfflineRecognizer.from_qwen3_asr(
+            conv_frontend=str(path / "conv_frontend.onnx"),
+            encoder=str(path / "encoder.int8.onnx"),
+            decoder=str(path / "decoder.int8.onnx"),
+            tokenizer=str(path),
+            num_threads=self.threads,
+            provider="cpu",
+            max_total_len=512,
+            max_new_tokens=128,
+            temperature=1e-6,
+            seed=42,
+        )
+
+    def _decode(self, engine, audio, start_frame, session, segment, hotwords):
+        x = np.frombuffer(audio, "<f4").astype("f", copy=False)
+        # Avoid native truncation of the audio prefix or exhausted generation budget.
+        if len(x) > (16 if hotwords else 35) * RATE or not np.isfinite(x).all():
+            raise ValueError("Invalid Qwen segment")
+        stream = engine.create_stream()
+        stream.set_option("language", "English")
+        stream.set_option("hotwords", hotwords)
+        stream.accept_waveform(RATE, x)
+        engine.decode_stream(stream)
+        result = stream.result
+        if len(result.tokens) >= 128:
+            raise ValueError("Qwen generation limit reached")
+        return Result(
+            result.text, start_frame / RATE, (start_frame + len(x)) / RATE, True, session, segment
+        )
+
+
 def _whisper(threads, key):
     from .whisper import Whisper
 
@@ -130,8 +191,15 @@ PROVIDERS = {"sherpa-onnx": Parakeet, "whisper.cpp": _whisper}
 
 
 def create(key=DEFAULT, threads=1, *, language="en", vocabulary=()):
-    if key not in CATALOG or not 1 <= threads <= 8 or language != "en" or vocabulary:
+    if (
+        key not in CATALOG
+        or not 1 <= threads <= 8
+        or language != "en"
+        or (vocabulary and not CATALOG[key].contextual)
+    ):
         raise RecognitionError("Unsupported model, language, thread count or vocabulary")
+    if CATALOG[key].contextual:
+        return Qwen(threads, key, vocabulary)
     factory = PROVIDERS.get(CATALOG[key].provider)
     if factory is None:
         raise RecognitionError("Unsupported recognition provider")

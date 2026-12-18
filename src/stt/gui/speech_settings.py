@@ -227,6 +227,16 @@ def add_models(form, parent, win):
                         status,
                         f"{spec.provider} {spec.runtime} · CPU + Silero · {spec.license}",
                         spec.language,
+                        (
+                            "Experimental · context in Lab · no word timestamps · faster than real time in four-thread screen"
+                            if spec.contextual
+                            else "No context · "
+                            + (
+                                "segment times · slower than real time in screen"
+                                if spec.provider == "whisper.cpp"
+                                else "conditional word onsets · faster than real time in screen"
+                            )
+                        ),
                         d.measurements.get(key),
                         f"{transfer} · {size / 2**20:.1f} MiB installed size",
                         str(path),
@@ -245,6 +255,7 @@ def add_models(form, parent, win):
         read.setEnabled(idle and win.rec.state not in (State.RECORDING, State.PLAYING))
         unload.setEnabled(idle and d.loaded)
         validate.setEnabled(idle and path.is_dir())
+        import_file.setEnabled(idle and bool(spec.filename))
 
     def manage(kind):
         key = choose.currentData()
@@ -358,7 +369,7 @@ def add_models(form, parent, win):
     form.addRow(download, validate)
     form.addRow(
         action("Import folder…", lambda: manage("folder")),
-        action("Import file…", lambda: manage("file")),
+        (import_file := action("Import file…", lambda: manage("file"))),
     )
     form.addRow(select, unload)
     form.addRow(reveal, remove)

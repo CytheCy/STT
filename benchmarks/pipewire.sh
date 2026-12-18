@@ -24,7 +24,7 @@ if [ "$#" -gt 0 ]; then
     ln -s "$models" "$d/STT/models/current"
     if [ -n "${STT_BENCH_MODEL:-}" ]; then
         case "$STT_BENCH_MODEL" in
-            parakeet-v3|turbo-*|distil-*)
+            parakeet-v3|turbo-*|distil-*|qwen-06|qwen-17)
                 ln -s "$(dirname "$models")/$STT_BENCH_MODEL" "$d/STT/models/$STT_BENCH_MODEL"
                 ln -s "$(dirname "$models")/../runtime" "$d/STT/runtime" ;;
             parakeet-v2) ;;

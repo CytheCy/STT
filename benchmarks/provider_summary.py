@@ -218,9 +218,11 @@ def summarize(root, folder):
     overlaps = overlap()
     result = {}
     for key, spec in CATALOG.items():
+        if spec.contextual and not (folder / (key + ".jsonl")).exists():
+            continue
         rows = list(map(json.loads, (folder / (key + ".jsonl")).read_text().splitlines()))
         index = {(r["group"], r["id"]): r for r in rows}
-        full = key.startswith("parakeet")
+        full = key.startswith("parakeet") or spec.contextual
         if list(index) != (order if full else screen) or len(index) != len(rows):
             raise ValueError("Unexpected sample selection")
         if key == "parakeet-v2":
