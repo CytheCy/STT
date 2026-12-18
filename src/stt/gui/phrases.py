@@ -3,6 +3,7 @@
 import re
 from collections import deque
 from dataclasses import dataclass, field
+from time import perf_counter
 
 from PySide6.QtGui import QTextCursor
 from PySide6.QtWidgets import QApplication
@@ -162,6 +163,9 @@ class Phrases:
             meta["gap"] = meta["start"] - self.last.result.metadata["end"]
         raw = msg["text"]
         p = d.policy
+        timed = "delivered_at" in msg
+        if timed:
+            start_time = perf_counter()
         result = process(
             raw, p, previous=prev, following=after, metadata=meta, pending=self.pending
         )
@@ -182,8 +186,13 @@ class Phrases:
                 if merged.commands:
                     anchor.setPosition(e.start, QTextCursor.KeepAnchor)
                     result = merged
+        if timed:
+            before_vocabulary = perf_counter()
+            msg["cleanup_time"] = before_vocabulary - start_time
         if vocabulary := getattr(d, "vocabulary", None):
             vocabulary.apply(self, result, anchor, prev, after)
+        if timed:
+            msg["vocabulary_time"] = perf_counter() - before_vocabulary
         self.pending = result.pending
         msg["cleanup"] = result
         msg["inserted"] = result.text
@@ -204,7 +213,11 @@ class Phrases:
             return
         start = anchor.selectionStart()
         if result.text or anchor.hasSelection():
+            if timed:
+                before_insert = perf_counter()
             write(anchor, result.text, result.suffix)
+            if timed:
+                msg["insertion"] = perf_counter() - before_insert
             self.undo_revision = self.doc.revision()
         entry = Entry(result, start, start + width(result.text), self.doc.revision())
         if not p.review:

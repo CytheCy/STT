@@ -37,6 +37,8 @@ class Converter:
         self.stream = soxr.ResampleStream(fmt.rate, RATE, 1, quality="HQ")
         self.peak = 0.0
         self.clipped = False
+        self.measure = False
+        self.input_samples = self.clipped_samples = 0
 
     def feed(self, data, last=False):
         fmt = self.fmt
@@ -52,6 +54,11 @@ class Converter:
             raise ValueError("Invalid microphone samples.")
         self.peak = float(np.max(np.abs(x), initial=0))
         self.clipped = bool(self.peak >= 1 or (scale > 1 and np.any(x >= 1 - 1 / scale)))
+        if self.measure:
+            self.input_samples += len(x)
+            self.clipped_samples += int(
+                np.count_nonzero((x <= -1) | (x >= (1 if scale == 1 else 1 - 1 / scale)))
+            )
         mono = x.reshape(-1, fmt.channels).mean(axis=1) if fmt.channels > 1 else x
         if not len(mono) and not last:
             return mono

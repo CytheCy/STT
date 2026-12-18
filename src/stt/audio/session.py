@@ -5,6 +5,7 @@ import wave
 from collections import deque
 from queue import Full, Queue
 from threading import Lock, Thread
+from time import perf_counter
 
 import numpy as np
 
@@ -16,10 +17,13 @@ from .pcm import RATE, Converter
 
 
 class Take:
-    def __init__(self, sink=None):
+    def __init__(self, sink=None, *, spool=False, trace=None):
+        self.trace = trace
         self.sink = sink
         # Anonymous on Linux, unlinked even after a fatal process exit.
-        self.file = None if sink else tempfile.TemporaryFile(buffering=0, dir=spool_dir())
+        self.file = (
+            None if sink and not spool else tempfile.TemporaryFile(buffering=0, dir=spool_dir())
+        )
         self.stats = Stats()
         self.saved = False
         self.lock = Lock()
@@ -30,7 +34,7 @@ class Take:
     def append(self, x, peak, clipped):
         if self.sink:
             self.sink(x.astype("<f4", copy=False).tobytes())
-        elif len(x) and self.file.write(x.tobytes()) != x.nbytes:
+        if self.file and len(x) and self.file.write(x.tobytes()) != x.nbytes:
             self.file.truncate(self.stats.frames * 4)
             raise OSError("Short write. Check free disk space.")
         self.stats.add(x, peak, clipped)
@@ -74,6 +78,8 @@ class Segment:
     def __init__(self, take, fmt, capacity=64):
         self.take = take
         self.converter = Converter(fmt)
+        self.converter.measure = take.trace is not None
+        self.initial = take.stats.frames
         self.queue = Queue(capacity)
         if take.file:
             take.file.seek(take.stats.frames * 4)
@@ -84,7 +90,7 @@ class Segment:
     def push(self, data):
         if not self.take.error:
             try:
-                self.queue.put_nowait(data)
+                self.queue.put_nowait(data if self.take.trace is None else (perf_counter(), data))
                 return True
             except Full:
                 self.take.error = "Audio buffer full. Audio was dropped. Recording paused."
@@ -97,8 +103,24 @@ class Segment:
             if not failed:
                 try:
                     c = self.converter
+                    trace = self.take.trace
+                    if trace is not None and block is not None:
+                        received, block = block
+                        started = perf_counter()
                     x = c.feed(block or b"", last=block is None)
+                    if trace is not None and block is not None:
+                        trace("capture_dispatch", started - received)
+                        trace("conversion", perf_counter() - started)
+                        trace.audio(self.take.stats.frames, x, received)
                     self.take.append(x, c.peak, c.clipped)
+                    if block is None and trace is not None:
+                        trace.interval(
+                            c.fmt,
+                            c.input_samples,
+                            c.clipped_samples,
+                            self.take.stats.frames - self.initial,
+                            len(c.tail),
+                        )
                     if block is None and c.tail:
                         self.take.error = "Incomplete final microphone frame dropped."
                 except Exception as e:

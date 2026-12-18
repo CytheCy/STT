@@ -1,0 +1,1380 @@
+{
+  "accelerated_sweep": [
+    {
+      "ms": 300,
+      "words": 104,
+      "errors": 2,
+      "requests": 15,
+      "first_lost": 0,
+      "last_lost": 0,
+      "duplicates": 0,
+      "final": 11,
+      "extra_requests": 3,
+      "edge_ms": {
+        "n": 12,
+        "median": 15.000000000000124,
+        "p90": 209.99999999999997,
+        "p95": 261.72187499999984,
+        "max": 324.9374999999999
+      },
+      "decode_ms": {
+        "n": 12,
+        "median": 1024.6951514964167,
+        "p90": 1776.0801126984009,
+        "p95": 2327.8461567490003,
+        "max": 2953.8640190003207
+      },
+      "edge_plus_decode_ms": {
+        "n": 12,
+        "median": 1167.6645229995775,
+        "p90": 1690.0801126984009,
+        "p95": 2301.3461567490003,
+        "max": 2998.8640190003207
+      }
+    },
+    {
+      "ms": 400,
+      "words": 104,
+      "errors": 0,
+      "requests": 14,
+      "first_lost": 0,
+      "last_lost": 0,
+      "duplicates": 0,
+      "final": 9,
+      "extra_requests": 2,
+      "edge_ms": {
+        "n": 12,
+        "median": 105.0000000000002,
+        "p90": 308.00000000000006,
+        "p95": 361.7218749999997,
+        "max": 424.93749999999955
+      },
+      "decode_ms": {
+        "n": 12,
+        "median": 827.1878545019717,
+        "p90": 2127.9250034996953,
+        "p95": 2593.899847500506,
+        "max": 3022.3584330015
+      },
+      "edge_plus_decode_ms": {
+        "n": 12,
+        "median": 989.6878545019719,
+        "p90": 2172.425003499695,
+        "p95": 2658.3998475005055,
+        "max": 3147.3584330015
+      }
+    },
+    {
+      "ms": 500,
+      "words": 104,
+      "errors": 0,
+      "requests": 14,
+      "first_lost": 0,
+      "last_lost": 0,
+      "duplicates": 0,
+      "final": 10,
+      "extra_requests": 2,
+      "edge_ms": {
+        "n": 12,
+        "median": 204.99999999999986,
+        "p90": 408.0000000000001,
+        "p95": 461.72187499999995,
+        "max": 524.9375
+      },
+      "decode_ms": {
+        "n": 12,
+        "median": 820.4100404982455,
+        "p90": 2848.5350828981614,
+        "p95": 3603.589094500784,
+        "max": 4329.7549140042975
+      },
+      "edge_plus_decode_ms": {
+        "n": 12,
+        "median": 1129.3849960016087,
+        "p90": 2942.535082898161,
+        "p95": 3757.0890945007836,
+        "max": 4554.7549140042975
+      }
+    },
+    {
+      "ms": 550,
+      "words": 104,
+      "errors": 0,
+      "requests": 14,
+      "first_lost": 0,
+      "last_lost": 0,
+      "duplicates": 0,
+      "final": 11,
+      "extra_requests": 2,
+      "edge_ms": {
+        "n": 12,
+        "median": 265.0000000000001,
+        "p90": 467.99999999999983,
+        "p95": 521.7218749999996,
+        "max": 584.9374999999997
+      },
+      "decode_ms": {
+        "n": 12,
+        "median": 628.3258580006077,
+        "p90": 1762.5793202954815,
+        "p95": 1910.5582074455015,
+        "max": 1961.2154189962894
+      },
+      "edge_plus_decode_ms": {
+        "n": 12,
+        "median": 996.3577110013284,
+        "p90": 1960.079320295481,
+        "p95": 2135.058207445501,
+        "max": 2246.2154189962894
+      }
+    },
+    {
+      "ms": 650,
+      "words": 104,
+      "errors": 0,
+      "requests": 14,
+      "first_lost": 0,
+      "last_lost": 0,
+      "duplicates": 0,
+      "final": 10,
+      "extra_requests": 2,
+      "edge_ms": {
+        "n": 12,
+        "median": 365.0,
+        "p90": 567.9999999999999,
+        "p95": 621.721875,
+        "max": 684.9375000000002
+      },
+      "decode_ms": {
+        "n": 12,
+        "median": 663.0306154984282,
+        "p90": 2114.4850221011443,
+        "p95": 2338.929225102038,
+        "max": 2451.0486380022485
+      },
+      "edge_plus_decode_ms": {
+        "n": 12,
+        "median": 1163.1321020012547,
+        "p90": 2393.9850221011443,
+        "p95": 2652.429225102038,
+        "max": 2836.0486380022485
+      }
+    },
+    {
+      "ms": 800,
+      "words": 104,
+      "errors": 0,
+      "requests": 13,
+      "first_lost": 0,
+      "last_lost": 0,
+      "duplicates": 0,
+      "final": 9,
+      "extra_requests": 1,
+      "edge_ms": {
+        "n": 12,
+        "median": 495.00000000000034,
+        "p90": 690.0,
+        "p95": 741.7218749999996,
+        "max": 804.9374999999994
+      },
+      "decode_ms": {
+        "n": 12,
+        "median": 742.5997854988964,
+        "p90": 1321.9584807011415,
+        "p95": 1792.6971371005486,
+        "max": 2353.0043339997064
+      },
+      "edge_plus_decode_ms": {
+        "n": 12,
+        "median": 1345.2480380013,
+        "p90": 2085.9022307011414,
+        "p95": 2471.6627621005487,
+        "max": 2878.004333999707
+      }
+    }
+  ],
+  "altered": [
+    {
+      "source": "1995-1836-0002",
+      "condition": "source",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "low",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "high",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "clip",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "noise20",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "noise10",
+      "direct": {
+        "words": 8,
+        "errors": 2,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 2,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "noise5",
+      "direct": {
+        "words": 8,
+        "errors": 2,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 2,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "noise0",
+      "direct": {
+        "words": 8,
+        "errors": 3,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 3,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "leading",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "trailing",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "abrupt",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "pause200",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "pause900",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 2,
+        "requests": 2,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 1
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "8000x1",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "44100x1",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1995-1836-0002",
+      "condition": "48000x2",
+      "direct": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 8,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "source",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "low",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "high",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "clip",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "noise20",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "noise10",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "noise5",
+      "direct": {
+        "words": 18,
+        "errors": 1,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 1,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "noise0",
+      "direct": {
+        "words": 18,
+        "errors": 1,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 2,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "leading",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "trailing",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "abrupt",
+      "direct": {
+        "words": 18,
+        "errors": 1,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 1,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "pause200",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "pause900",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 2,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 1
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "8000x1",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "44100x1",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "1089-134686-0002",
+      "condition": "48000x2",
+      "direct": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 18,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 1,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "tone",
+      "condition": "tone",
+      "direct": {
+        "words": 0,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 0,
+        "errors": 0,
+        "requests": 0,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "silence",
+      "condition": "silence",
+      "direct": {
+        "words": 0,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 0,
+        "errors": 0,
+        "requests": 0,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      }
+    },
+    {
+      "source": "noise",
+      "condition": "noise",
+      "direct": {
+        "words": 0,
+        "errors": 0,
+        "requests": 1,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      },
+      "stream": {
+        "words": 0,
+        "errors": 0,
+        "requests": 0,
+        "first_lost": 0,
+        "last_lost": 0,
+        "duplicates": 0,
+        "final": 0,
+        "extra_requests": 0
+      }
+    }
+  ],
+  "live_sweep": {
+    "300": {
+      "endpoint_ms": {
+        "n": 3,
+        "median": 1101.54,
+        "p90": 1123.196,
+        "p95": 1125.9029999999998,
+        "max": 1128.61
+      },
+      "capture_proxy_ms": {
+        "n": 3,
+        "median": 51.66,
+        "p90": 59.364,
+        "p95": 60.327,
+        "max": 61.29
+      },
+      "wait_ms": {
+        "n": 3,
+        "median": 356.5,
+        "p90": 356.5,
+        "p95": 356.5,
+        "max": 356.5
+      }
+    },
+    "400": {
+      "endpoint_ms": {
+        "n": 3,
+        "median": 1197.28,
+        "p90": 1217.272,
+        "p95": 1219.771,
+        "max": 1222.27
+      },
+      "capture_proxy_ms": {
+        "n": 3,
+        "median": 52.13,
+        "p90": 64.002,
+        "p95": 65.486,
+        "max": 66.97
+      },
+      "wait_ms": {
+        "n": 3,
+        "median": 452.5,
+        "p90": 452.5,
+        "p95": 452.5,
+        "max": 452.5
+      }
+    },
+    "500": {
+      "endpoint_ms": {
+        "n": 3,
+        "median": 1331.57,
+        "p90": 1345.73,
+        "p95": 1347.5,
+        "max": 1349.27
+      },
+      "capture_proxy_ms": {
+        "n": 3,
+        "median": 61.41,
+        "p90": 64.73,
+        "p95": 65.145,
+        "max": 65.56
+      },
+      "wait_ms": {
+        "n": 3,
+        "median": 548.5,
+        "p90": 548.5,
+        "p95": 548.5,
+        "max": 548.5
+      }
+    },
+    "550": {
+      "endpoint_ms": {
+        "n": 3,
+        "median": 1375.6,
+        "p90": 1446.28,
+        "p95": 1455.115,
+        "max": 1463.95
+      },
+      "capture_proxy_ms": {
+        "n": 3,
+        "median": 47.91,
+        "p90": 53.134,
+        "p95": 53.787,
+        "max": 54.44
+      },
+      "wait_ms": {
+        "n": 3,
+        "median": 591.1875,
+        "p90": 591.1875,
+        "p95": 591.1875,
+        "max": 591.1875
+      }
+    },
+    "650": {
+      "endpoint_ms": {
+        "n": 3,
+        "median": 1507.19,
+        "p90": 1515.878,
+        "p95": 1516.964,
+        "max": 1518.05
+      },
+      "capture_proxy_ms": {
+        "n": 3,
+        "median": 48.39,
+        "p90": 57.102000000000004,
+        "p95": 58.191,
+        "max": 59.28
+      },
+      "wait_ms": {
+        "n": 3,
+        "median": 698.0,
+        "p90": 706.4,
+        "p95": 707.45,
+        "max": 708.5
+      }
+    },
+    "800": {
+      "endpoint_ms": {
+        "n": 3,
+        "median": 1573.73,
+        "p90": 1619.21,
+        "p95": 1624.895,
+        "max": 1630.58
+      },
+      "capture_proxy_ms": {
+        "n": 3,
+        "median": 41.73,
+        "p90": 49.529999999999994,
+        "p95": 50.504999999999995,
+        "max": 51.48
+      },
+      "wait_ms": {
+        "n": 3,
+        "median": 826.0,
+        "p90": 826.0,
+        "p95": 826.0,
+        "max": 826.0
+      }
+    }
+  },
+  "virtual_ms": {
+    "pipe": {
+      "capture_dispatch": {
+        "n": 2082,
+        "median": 2.233091501693707,
+        "p90": 12.357517497730441,
+        "p95": 13.013040844089117,
+        "max": 29.004472999076825
+      },
+      "conversion": {
+        "n": 2082,
+        "median": 0.9344714999315329,
+        "p90": 12.692654300917638,
+        "p95": 13.374377800209913,
+        "max": 36.23700600292068
+      },
+      "pcm_queue": {
+        "n": 633,
+        "median": 11.2145099992631,
+        "p90": 24.42713899508817,
+        "p95": 24.88818279816769,
+        "max": 3574.3273030020646
+      },
+      "endpoint_silence_estimate": {
+        "n": 7,
+        "median": 591.1875,
+        "p90": 612.5,
+        "p95": 612.5,
+        "max": 612.5
+      },
+      "last_active_block_to_commit": {
+        "n": 7,
+        "median": 1300.6964470041567,
+        "p90": 1659.6842273982477,
+        "p95": 1897.7231741977444,
+        "max": 2135.762120997242
+      },
+      "detection": {
+        "n": 7,
+        "median": 88.35303506930359,
+        "p90": 92.4096610120614,
+        "p95": 93.88633151393151,
+        "max": 95.36300201580161
+      },
+      "request_transport": {
+        "n": 7,
+        "median": 0.2596870035631582,
+        "p90": 0.35025639954255894,
+        "p95": 0.3663366987893823,
+        "max": 0.38241699803620577
+      },
+      "recognition_queue": {
+        "n": 7,
+        "median": 0.06089599628467113,
+        "p90": 0.07416860171360895,
+        "p95": 0.07778930012136696,
+        "max": 0.081409998529125
+      },
+      "inference": {
+        "n": 7,
+        "median": 649.5182860016939,
+        "p90": 693.7428527962766,
+        "p95": 694.4379188971652,
+        "max": 695.1329849980539
+      },
+      "reconciliation": {
+        "n": 7,
+        "median": 0.0031050003599375486,
+        "p90": 0.005949400656390936,
+        "p95": 0.006584201037185265,
+        "max": 0.007219001417979598
+      },
+      "delivery": {
+        "n": 7,
+        "median": 5.637977003061678,
+        "p90": 8.159397399867887,
+        "p95": 9.072786701290168,
+        "max": 9.986176002712455
+      },
+      "cleanup_time": {
+        "n": 7,
+        "median": 0.5283049977151677,
+        "p90": 3.3271055974182695,
+        "p95": 5.137758298224067,
+        "max": 6.948410999029875
+      },
+      "vocabulary_time": {
+        "n": 7,
+        "median": 0.07676699897274375,
+        "p90": 0.08749220141908154,
+        "p95": 0.09375859954161568,
+        "max": 0.10002499766414985
+      },
+      "insertion": {
+        "n": 7,
+        "median": 0.35742200270760804,
+        "p90": 0.466012595279608,
+        "p95": 0.5101242946693673,
+        "max": 0.5542359940591268
+      }
+    },
+    "pipev": {
+      "capture_dispatch": {
+        "n": 2081,
+        "median": 2.271662997372914,
+        "p90": 12.219280004501343,
+        "p95": 13.102012002491392,
+        "max": 48.01871000381652
+      },
+      "conversion": {
+        "n": 2081,
+        "median": 1.384308998240158,
+        "p90": 12.82373900176026,
+        "p95": 13.324255996849388,
+        "max": 37.07397199468687
+      },
+      "pcm_queue": {
+        "n": 640,
+        "median": 10.895539006014587,
+        "p90": 24.169977300334722,
+        "p95": 24.810990145488176,
+        "max": 3387.1731659965008
+      },
+      "endpoint_silence_estimate": {
+        "n": 7,
+        "median": 591.1875,
+        "p90": 606.2,
+        "p95": 609.35,
+        "max": 612.5
+      },
+      "last_active_block_to_commit": {
+        "n": 7,
+        "median": 1283.4039619992836,
+        "p90": 1574.4918631971816,
+        "p95": 1759.8059365955119,
+        "max": 1945.1200099938433
+      },
+      "detection": {
+        "n": 7,
+        "median": 91.41232303954894,
+        "p90": 103.5605359938927,
+        "p95": 106.02791599012562,
+        "max": 108.49529598635854
+      },
+      "request_transport": {
+        "n": 7,
+        "median": 0.2383459941484034,
+        "p90": 2.0788885973161086,
+        "p95": 2.14195279913838,
+        "max": 2.205017000960652
+      },
+      "recognition_queue": {
+        "n": 7,
+        "median": 0.06720799865433946,
+        "p90": 0.09319840319221841,
+        "p95": 0.10157320139114744,
+        "max": 0.1099479995900765
+      },
+      "inference": {
+        "n": 7,
+        "median": 642.6018729980569,
+        "p90": 687.844800799212,
+        "p95": 688.9045528987481,
+        "max": 689.9643049982842
+      },
+      "reconciliation": {
+        "n": 7,
+        "median": 0.0028509966796264052,
+        "p90": 0.003395600651856512,
+        "p95": 0.003558801108738407,
+        "max": 0.003722001565620303
+      },
+      "delivery": {
+        "n": 7,
+        "median": 2.374025003518909,
+        "p90": 6.958353001391517,
+        "p95": 8.218480501091104,
+        "max": 9.4786080007907
+      },
+      "cleanup_time": {
+        "n": 7,
+        "median": 0.4660839986172505,
+        "p90": 3.891807200852784,
+        "p95": 6.30693410057574,
+        "max": 8.722061000298709
+      },
+      "vocabulary_time": {
+        "n": 7,
+        "median": 0.48479699762538075,
+        "p90": 0.9559771991916933,
+        "p95": 1.0631891011144032,
+        "max": 1.1704010030371137
+      },
+      "insertion": {
+        "n": 7,
+        "median": 0.4108520006411709,
+        "p90": 0.5281463993014768,
+        "p95": 0.5391491991758812,
+        "max": 0.5501519990502857
+      }
+    }
+  }
+}

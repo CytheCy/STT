@@ -10,11 +10,11 @@ from time import perf_counter
 
 from recognize import pcm
 
-from stt.recognition.models import location
+from stt.recognition.models import CATALOG, DEFAULT, path_for
 from stt.settings import SPEECH
 
 
-def replay(path, count, threads=SPEECH["threads"]):
+def replay(path, count, threads=SPEECH["threads"], model=DEFAULT):
     audio = b"".join(pcm(path)) + bytes(64000)
     with subprocess.Popen(
         [sys.executable, "-I", "-m", "stt.recognition.worker"],
@@ -26,8 +26,11 @@ def replay(path, count, threads=SPEECH["threads"]):
             p.stdin.write(json.dumps(fields).encode() + b"\n" + data)
             p.stdin.flush()
 
-        send(str(location()), dict(SPEECH, threads=threads))
-        print(p.stdout.readline())
+        send(str(path_for(model)), dict(SPEECH, threads=threads, model=model))
+        ready = json.loads(p.stdout.readline())
+        assert ready["kind"] == "ready" and ready["model"] == model
+        print(json.dumps(ready), flush=True)
+        cpu = 0
         start = perf_counter()
         seen = 0
         first = None
@@ -42,6 +45,7 @@ def replay(path, count, threads=SPEECH["threads"]):
                         break
                     if msg["kind"] == "result":
                         assert msg["segment"] == seen and msg["text"]
+                        cpu += msg["cpu"]
                         seen += 1
             if first is None:
                 first = seen
@@ -58,8 +62,12 @@ def replay(path, count, threads=SPEECH["threads"]):
                     (i + 1) * len(audio) / 64000,
                     perf_counter() - start,
                     rss,
+                    cpu,
                     flush=True,
                 )
+        send("replay", 0, True)
+        final = json.loads(p.stdout.readline())
+        assert final["kind"] == "ack" and final["final"] and final["next_id"] == seen
         p.stdin.close()
         assert p.wait() == 0
 
@@ -68,6 +76,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("count", type=int)
+    parser.add_argument("--model", choices=CATALOG, default=DEFAULT)
     parser.add_argument("--threads", type=int, choices=range(1, 9), default=SPEECH["threads"])
     args = parser.parse_args()
-    replay(args.file, args.count, args.threads)
+    replay(args.file, args.count, args.threads, args.model)

@@ -1,4 +1,4 @@
-"""Pinned Sherpa release assets. Only explicit installation uses the network."""
+"""Pinned recognition assets. Only explicit installation uses the network."""
 
 import fcntl
 import hashlib
@@ -7,6 +7,7 @@ import os
 import shutil
 import tarfile
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
@@ -40,9 +41,190 @@ def location():
     return data_dir() / "models" / "current"
 
 
-def status(path):
+DEFAULT = "parakeet-v2"
+V3_FILES = {
+    "decoder.int8.onnx": (
+        11845274,
+        "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+    ),
+    "encoder.int8.onnx": (
+        653312901,
+        "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8",
+    ),
+    "joiner.int8.onnx": (
+        6355277,
+        "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+    ),
+    "tokens.txt": (93939, "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"),
+    VAD: FILES[VAD],
+}
+
+
+@dataclass(frozen=True)
+class Model:
+    name: str
+    precision: str
+    filename: str
+    size: int
+    digest: str
+    url: str
+    provider: str = "sherpa-onnx"
+    runtime: str = "2.0.4"
+    license: str = "CC BY 4.0"
+    language: str = "English"
+    timeout_ms: int = 90000
+
+    @property
+    def label(self):
+        return f"{self.name} · {self.precision}"
+
+
+V3_ARCHIVE = ARCHIVE.replace("-v2-", "-v3-")
+CATALOG = {
+    DEFAULT: Model("Parakeet TDT 0.6B V2", "INT8", ARCHIVE, 482440461, RELEASE, BASE + ARCHIVE),
+    "parakeet-v3": Model(
+        "Parakeet TDT 0.6B V3",
+        "INT8",
+        V3_ARCHIVE,
+        488251891,
+        "a2bc508667e1016024d4a335627c1f3d866a0b9e70a2279fed299b18e756e3d1",
+        BASE + V3_ARCHIVE,
+        language="25 languages incl. English · automatic",
+    ),
+}
+
+DISTIL = "https://huggingface.co/distil-whisper/distil-large-v3.5-ggml/resolve/960ecb5c2ecfba3ebb9ebe485c1032ec266cf436/"
+TURBO = (
+    "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/"
+)
+for family, title, base, variants in [
+    (
+        "distil",
+        "Distil-Whisper Large V3.5",
+        DISTIL,
+        [
+            (
+                "ggml-model.bin",
+                1519521155,
+                "ec2498919b498c5f6b00041adb45650124b3cd9f26f545fffa8f5d11c28dcf26",
+            ),
+            (
+                "ggml-model-q8_0.bin",
+                818305955,
+                "7e570abdf13b681354a2ecc93802e25bf204dd6f8c0dd9f6ecb9478b71b231d7",
+            ),
+            (
+                "ggml-model-q5_0.bin",
+                537819875,
+                "e1cd9d36ee8628206fe0c8f9e067ee2679409b5845b4c4a14a7e2dd906fb9a19",
+            ),
+        ],
+    ),
+    (
+        "turbo",
+        "Whisper Large V3 Turbo",
+        TURBO,
+        [
+            (
+                "ggml-large-v3-turbo.bin",
+                1624555275,
+                "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+            ),
+            (
+                "ggml-large-v3-turbo-q8_0.bin",
+                874188075,
+                "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1",
+            ),
+            (
+                "ggml-large-v3-turbo-q5_0.bin",
+                574041195,
+                "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+            ),
+        ],
+    ),
+]:
+    for precision, (filename, size, digest) in zip(("F16", "Q8_0", "Q5_0"), variants, strict=True):
+        url = "" if base == DISTIL and precision != "F16" else base + filename
+        CATALOG[family + "-" + precision.lower()] = Model(
+            title,
+            precision,
+            filename,
+            size,
+            digest,
+            url,
+            "whisper.cpp",
+            "1.9.6",
+            "MIT",
+            "English · forced",
+            timeout_ms=300000,
+        )
+
+
+def bridge():
+    return data_dir() / "runtime" / "whisper-1.9.6.so"
+
+
+def runtime_issue(key):
+    if CATALOG[key].provider == "whisper.cpp":
+        if not bridge().is_file():
+            return "Build whisper.cpp 1.9.6 with native/build.sh"
+        flags = set(
+            next(
+                (
+                    line.split(":", 1)[1]
+                    for line in Path("/proc/cpuinfo").read_text().splitlines()
+                    if line.startswith("flags")
+                ),
+                "",
+            ).split()
+        )
+        if not {"avx2", "fma", "f16c", "bmi2", "sse4_2"} <= flags:
+            return "Requires AVX2, FMA, F16C, BMI2 and SSE4.2"
+    return ""
+
+
+def owned_bundle(dest, root, key):
+    if dest.parent != root.resolve() or len(dest.name) != 39 or not dest.name.startswith("bundle-"):
+        return False
     try:
-        for name, (size, _) in FILES.items():
+        manifest = json.loads((dest / "sha256.json").read_text())
+        return manifest == {name: digest for name, (_, digest) in files(key).items()}
+    except (OSError, ValueError):
+        return False
+
+
+def remove(key):
+    link = path_for(key)
+    root = link.parent
+    with (root / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if not link.is_symlink():
+            raise ValueError("Only managed installations can be removed")
+        dest = link.resolve(strict=True)
+        if not owned_bundle(dest, root, key):
+            raise ValueError("Unrecognized bundle")
+        link.unlink()
+        shutil.rmtree(dest)
+
+
+def files(key):
+    if key == DEFAULT:
+        return FILES
+    if key == "parakeet-v3":
+        return V3_FILES
+    spec = CATALOG[key]
+    return {spec.filename: (spec.size, spec.digest), VAD: FILES[VAD]}
+
+
+def path_for(key):
+    if key not in CATALOG:
+        raise ValueError("Unknown recognition model")
+    return location() if key == DEFAULT else location().parent / key
+
+
+def status(path, key=DEFAULT):
+    try:
+        for name, (size, _) in files(key).items():
             file = path / name
             if not file.is_file():
                 return f"Missing {name}"
@@ -73,51 +255,68 @@ def ignore(*args):
     pass
 
 
-def validate(path, progress=ignore):
-    if issue := status(path):
+def validate(path, progress=ignore, key=DEFAULT):
+    if issue := status(path, key):
         raise ValueError(issue)
     hashes = {}
-    for name, (size, digest) in FILES.items():
+    for name, (size, digest) in files(key).items():
         with (path / name).open("rb") as src:
             hashes[name] = transfer(src, name, size, digest, progress)
     return hashes
 
 
-def download(folder, progress):
+def download(folder, progress, key):
+    spec = CATALOG[key]
+    if not spec.url:
+        raise ValueError("Import this local quantization from a folder.")
     from urllib.request import urlopen
 
-    for name, size, digest in [(ARCHIVE, 482440461, RELEASE), (VAD, *FILES[VAD])]:
+    for name, size, digest, url in [
+        (spec.filename, spec.size, spec.digest, spec.url),
+        (VAD, *FILES[VAD], BASE + VAD),
+    ]:
         progress(name, 0)
-        with urlopen(BASE + name, timeout=15) as src, (folder / name).open("wb") as out:
+        with urlopen(url, timeout=15) as src, (folder / name).open("wb") as out:
             transfer(src, name, size, digest, progress, out)
-    return folder / ARCHIVE
+    return folder / spec.filename
 
 
-def populate(source, target, progress):
+def populate(source, target, progress, key):
+    spec = CATALOG[key]
+    payload = files(key)
     if source.is_dir():
-        for name, meta in FILES.items():
+        for name, meta in files(key).items():
             file = source / name
             if not file.is_file() or file.is_symlink():
                 raise ValueError(f"Missing regular file {name}")
             with file.open("rb") as src, (target / name).open("xb") as out:
                 transfer(src, name, *meta, progress, out)
         return
+    if spec.provider == "whisper.cpp":
+        with source.open("rb") as src, (target / spec.filename).open("xb") as out:
+            transfer(src, spec.filename, spec.size, spec.digest, progress, out)
+    else:
+        unpack(source, target, progress, spec, payload)
+    with (source.parent / VAD).open("rb") as src, (target / VAD).open("xb") as out:
+        transfer(src, VAD, *FILES[VAD], progress, out)
+
+
+def unpack(source, target, progress, spec, payload):
+    package = spec.filename.removesuffix(".tar.bz2")
     with source.open("rb") as archive:
-        transfer(archive, ARCHIVE, 482440461, RELEASE, progress)
+        transfer(archive, spec.filename, spec.size, spec.digest, progress)
         archive.seek(0)
         # No archive paths are used for filesystem writes.
         with tarfile.open(fileobj=archive, mode="r|bz2") as tar:
             for member in tar:
                 name = Path(member.name).name
-                if name in FILES and member.name == f"{NAME}/{name}" and member.isfile():
+                if name in payload and member.name == f"{package}/{name}" and member.isfile():
                     with tar.extractfile(member) as src, (target / name).open("xb") as out:
-                        transfer(src, name, *FILES[name], progress, out)
-    with (source.parent / VAD).open("rb") as src, (target / VAD).open("xb") as out:
-        transfer(src, VAD, *FILES[VAD], progress, out)
+                        transfer(src, name, *payload[name], progress, out)
 
 
-def install(source=None, progress=ignore):
-    current = location()
+def install(source=None, progress=ignore, key=DEFAULT):
+    current = path_for(key)
     root = current.parent
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / ".lock").open("a") as lock:
@@ -129,8 +328,10 @@ def install(source=None, progress=ignore):
             stage = Path(temp)
             target = stage / "bundle"
             target.mkdir()
-            populate(Path(source) if source else download(stage, progress), target, progress)
-            hashes = validate(target, progress)
+            populate(
+                Path(source) if source else download(stage, progress, key), target, progress, key
+            )
+            hashes = validate(target, progress, key)
             (target / "sha256.json").write_text(json.dumps(hashes, indent=2))
             progress("Activating verified models", 100)
             old = current.resolve() if current.is_symlink() else None
@@ -139,11 +340,5 @@ def install(source=None, progress=ignore):
             link = stage / "current"
             link.symlink_to(dest.name)
             os.replace(link, current)
-            if (
-                old
-                and old.parent == root
-                and old.name.startswith("bundle-")
-                and len(old.name) == 39
-                and (old / "sha256.json").is_file()
-            ):
+            if old and owned_bundle(old, root, key):
                 shutil.rmtree(old, ignore_errors=True)

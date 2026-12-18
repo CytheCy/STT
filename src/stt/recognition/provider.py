@@ -1,12 +1,14 @@
 """Worker-only CPU provider. No Qt or recorder dependencies."""
 
 import asyncio
+from importlib.metadata import version
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 
 from . import RecognitionError, Result
-from .models import validate
+from .models import CATALOG, DEFAULT, validate
 
 RATE = 16000
 
@@ -25,35 +27,35 @@ def word_times(result, start):
     return tuple((w, t) for w, t in words if w)
 
 
-class Parakeet:
-    def __init__(self, threads=1):
+class OfflineProvider:
+    def __init__(self, threads=1, key=DEFAULT):
+        self.key = key
+        self.model = CATALOG[key]
         self.threads = threads
         self.engine = None
         self.generation = 0
+        # Hold the lock in the native thread. Cancelling a Python await cannot
+        # stop a C call or make its context safe for concurrent use.
+        self.lock = Lock()
 
-    def capabilities(self):
-        return frozenset({"en", "final", "word_onsets", "cpu"})
+    @property
+    def runtime_version(self):
+        return version(self.model.provider)
 
-    def _load(self, path):
-        import sherpa_onnx
-
-        validate(path)
-        return sherpa_onnx.OfflineRecognizer.from_transducer(
-            encoder=str(path / "encoder.int8.onnx"),
-            decoder=str(path / "decoder.int8.onnx"),
-            joiner=str(path / "joiner.int8.onnx"),
-            tokens=str(path / "tokens.txt"),
-            num_threads=self.threads,
-            model_type="nemo_transducer",
-            provider="cpu",
-        )
+    def _serialized(self, gen, func, *args):
+        with self.lock:
+            if gen == self.generation:
+                return func(*args)
+        return None
 
     async def load(self, model: Path):
         gen = self.generation
         try:
-            engine = await asyncio.to_thread(self._load, model)
+            engine = await asyncio.to_thread(self._serialized, gen, self._load, model.resolve())
         except Exception as exc:
-            raise RecognitionError("Cannot load Parakeet. Validate the model and runtime.") from exc
+            raise RecognitionError(
+                f"Cannot load {self.model.label}. Validate the model and runtime."
+            ) from exc
         if gen == self.generation:
             self.engine = engine
 
@@ -63,6 +65,47 @@ class Parakeet:
     async def unload(self):
         await self.cancel()
         self.engine = None
+
+    async def submit(self, audio, start_frame, session="", segment=0):
+        if self.engine is None:
+            raise RecognitionError("Model is unloaded")
+        gen = self.generation
+        try:
+            if not isinstance(audio, bytes) or not audio or len(audio) % 4 or start_frame < 0:
+                raise ValueError("Expected complete immutable float32 PCM")
+            result = await asyncio.to_thread(
+                self._serialized,
+                gen,
+                self._decode,
+                self.engine,
+                audio,
+                start_frame,
+                session,
+                segment,
+            )
+        except Exception as exc:
+            raise RecognitionError(f"{self.model.label} could not process a phrase.") from exc
+        if gen == self.generation:
+            yield result
+
+
+class Parakeet(OfflineProvider):
+    def capabilities(self):
+        return frozenset({"en", "final", "word_onsets", "cpu"})
+
+    def _load(self, path):
+        import sherpa_onnx
+
+        validate(path, key=self.key)
+        return sherpa_onnx.OfflineRecognizer.from_transducer(
+            encoder=str(path / "encoder.int8.onnx"),
+            decoder=str(path / "decoder.int8.onnx"),
+            joiner=str(path / "joiner.int8.onnx"),
+            tokens=str(path / "tokens.txt"),
+            num_threads=self.threads,
+            model_type="nemo_transducer",
+            provider="cpu",
+        )
 
     @staticmethod
     def _decode(engine, audio, start_frame, session, segment):
@@ -76,15 +119,20 @@ class Parakeet:
             r.text, start, start + len(x) / RATE, True, session, segment, word_times(r, start)
         )
 
-    async def submit(self, audio, start_frame, session="", segment=0):
-        if self.engine is None:
-            raise RecognitionError("Model is unloaded")
-        gen = self.generation
-        try:
-            result = await asyncio.to_thread(
-                self._decode, self.engine, audio, start_frame, session, segment
-            )
-        except Exception as exc:
-            raise RecognitionError("Parakeet could not process a phrase.") from exc
-        if gen == self.generation:
-            yield result
+
+def _whisper(threads, key):
+    from .whisper import Whisper
+
+    return Whisper(threads, key)
+
+
+PROVIDERS = {"sherpa-onnx": Parakeet, "whisper.cpp": _whisper}
+
+
+def create(key=DEFAULT, threads=1, *, language="en", vocabulary=()):
+    if key not in CATALOG or not 1 <= threads <= 8 or language != "en" or vocabulary:
+        raise RecognitionError("Unsupported model, language, thread count or vocabulary")
+    factory = PROVIDERS.get(CATALOG[key].provider)
+    if factory is None:
+        raise RecognitionError("Unsupported recognition provider")
+    return factory(threads, key)

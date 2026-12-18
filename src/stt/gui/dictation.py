@@ -4,6 +4,7 @@ import json
 import sys
 from enum import StrEnum
 from importlib.util import find_spec
+from time import perf_counter
 from uuid import uuid4
 
 from PySide6.QtCore import QObject, QProcess, QTimer, Signal
@@ -40,6 +41,19 @@ def availability():
         return Phase.UNAVAILABLE
 
 
+def available_model(key):
+    if key == models.DEFAULT:
+        return availability()
+    if key not in models.CATALOG or not find_spec("sherpa_onnx"):
+        return Phase.UNAVAILABLE
+    try:
+        if models.runtime_issue(key):
+            return Phase.UNAVAILABLE
+        return Phase.MISSING if models.status(models.path_for(key), key) else Phase.READY
+    except OSError:
+        return Phase.UNAVAILABLE
+
+
 def insert(anchor, text):
     addition, suffix = boundary(text.strip(), *context(anchor))
     if addition:
@@ -48,6 +62,8 @@ def insert(anchor, text):
 
 
 class Dictation(QObject):
+    switched = Signal(bool)
+    switching = False
     started = Signal()
     changed = Signal()
     notice = Signal(str)
@@ -60,8 +76,10 @@ class Dictation(QObject):
         self.phrases = Phrases(self)
         self.profile_override = None
         self.policy = selected(prefs)
-        self.phase = availability()
+        self.phase = available_model(self.prefs.speech()["model"])
         self.session = None
+        self.measurements = {}
+        self.runtime_version = None
         self.process = None
         self.opts = None
         self.loaded = self.processing = self.busy = False
@@ -90,10 +108,20 @@ class Dictation(QObject):
         self.phase = state
         self.changed.emit()
 
+    def switch(self, key):
+        if self.session or self.switching or available_model(key) != Phase.READY:
+            return False
+        self.unload()
+        self.opts = dict(self.prefs.speech(), model=key)
+        self.switching = True
+        self.set_phase(Phase.LOADING)
+        self.launch()
+        return True
+
     def start(self, key):
-        if self.session:
+        if self.session or self.switching:
             return
-        state = availability()
+        state = available_model(self.prefs.speech()["model"])
         if state != Phase.READY:
             self.set_phase(state)
             self.notice.emit(
@@ -106,11 +134,14 @@ class Dictation(QObject):
         opts = self.prefs.speech()
         if self.opts != opts:
             self.unload()
-        self.queue = Backlog()
+        self.queue = Backlog(self.rec.trace)
         self.rec.start(key, replace=True, sink=self.queue.append)
         if self.rec.state != State.RECORDING or self.rec.take.sink != self.queue.append:
             self.queue = None
             return
+        self.begin(opts)
+
+    def begin(self, opts):
         self.phrases.reset()
         self.session_profile = self.profile_override or self.prefs.get("profile")
         self.policy = selected(self.prefs, self.session_profile)
@@ -129,13 +160,16 @@ class Dictation(QObject):
             self.launch()
 
     def launch(self):
+        self.watch.setInterval(models.CATALOG[self.opts["model"]].timeout_ms)
         proc = self.process = QProcess(self)
         proc.setStandardErrorFile(QProcess.nullDevice())
         proc.readyReadStandardOutput.connect(self.receive)
         proc.finished.connect(self.exited)
         proc.errorOccurred.connect(self.exited)
         proc.start(sys.executable, ["-I", "-m", "stt.recognition.worker"])
-        proc.write(json.dumps([str(models.location()), self.opts]).encode() + b"\n")
+        proc.write(
+            json.dumps([str(models.path_for(self.opts["model"])), self.opts]).encode() + b"\n"
+        )
         self.watch.start()
 
     def exited(self, *args):
@@ -201,6 +235,7 @@ class Dictation(QObject):
                 block, final = item
                 j.sent(block, final)
             header = json.dumps([self.session, len(block), final, *restart]).encode() + b"\n"
+            self.sent_at = perf_counter()
             self.busy = True
             self.watch.start()
             if self.process.write(header + block) < 0:
@@ -222,9 +257,21 @@ class Dictation(QObject):
         if kind == "error":
             self.failure()
         elif kind == "ready":
+            if msg.get("model") and msg["model"] != self.opts["model"]:
+                self.failure()
+                return
             self.loaded = True
+            self.runtime_version = msg.get("version")
             self.load_seconds = msg["seconds"]
+            if self.opts:
+                self.measurements[self.opts["model"]] = f"Last load {self.load_seconds:.2f} s"
             self.watch.stop()
+            if self.switching:
+                self.switching = False
+                self.prefs.set("model", self.opts["model"])
+                self.prefs.sync()
+                self.phase = Phase.READY
+                self.switched.emit(True)
             self.changed.emit()
             self.pump()
         elif self.session and msg["session"] == self.session:
@@ -241,6 +288,13 @@ class Dictation(QObject):
                     self.journal.validate(msg["checkpoint"])
                 if not isinstance(msg["text"], str):
                     raise ValueError
+                if "delivered_at" in msg:
+                    msg["delivery"] = perf_counter() - msg["delivered_at"]
+                    msg["request_transport"] = msg["received_at"] - self.sent_at
+                if "peak_mib" in msg and self.runtime_version:
+                    self.measurements[self.opts["model"]] = (
+                        f"Load {self.load_seconds:.2f} s · Last decode {msg['inference']:.2f} s · Peak {msg['peak_mib']:.0f} MiB"
+                    )
                 cursor = self.edit.textCursor()
                 following = (
                     not cursor.hasSelection() and cursor.position() == self.anchor.position()
@@ -285,7 +339,7 @@ class Dictation(QObject):
         self.journal = None
         self.anchor = None
         self.queue = None
-        self.rec.discard()
+        self.release_take()
         if state != Phase.STOPPED or not self.prefs.get("keep"):
             self.unload()
         self.set_phase(state)
@@ -293,8 +347,16 @@ class Dictation(QObject):
         if state == Phase.STOPPED:
             self.set_phase(Phase.READY)
 
+    def release_take(self):
+        self.rec.discard()
+
     def failure(self):
+        switching = self.switching
         self.unload()
+        if switching:
+            self.set_phase(Phase.ERROR)
+            self.switched.emit(False)
+            return
         if self.session:
             finishing = self.phase == Phase.FINISHING
             self.rec.pause()  # drain conversion before checking for outstanding audio
@@ -328,6 +390,7 @@ class Dictation(QObject):
             self.notice.emit("Cancelled uncommitted speech. Inserted text kept.")
 
     def unload(self):
+        self.switching = False
         proc, self.process = self.process, None
         self.watch.stop()
         self.loaded = self.busy = self.processing = False

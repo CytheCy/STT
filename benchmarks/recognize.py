@@ -11,9 +11,9 @@ from pathlib import Path
 import numpy as np
 
 from stt.audio.pcm import RATE, Converter, Format
-from stt.recognition.models import location
+from stt.recognition.models import CATALOG, DEFAULT, path_for
 from stt.recognition.pipeline import Phrase, Segmenter, detector, reconcile
-from stt.recognition.provider import Parakeet
+from stt.recognition.provider import create
 from stt.recognition.scoring import punctuation_counts, score
 from stt.settings import SPEECH
 
@@ -56,10 +56,10 @@ async def run(args):
     paths = sorted(p for arg in args.files for p in (arg.rglob("*.wav") if arg.is_dir() else [arg]))
     if not paths:
         raise ValueError("Provide WAV files or a directory")
-    model = location()
+    model = path_for(args.model)
     opts = dict(SPEECH, threads=args.threads)
     t = clock()
-    engine = Parakeet(args.threads)
+    engine = create(args.model, args.threads)
     await engine.load(model)
     vad = detector(model, opts)
     init = clock() - t
@@ -129,6 +129,7 @@ async def run(args):
                 rows.append(variant)
     await engine.unload()
     report = dict(
+        model=args.model,
         threads=args.threads,
         load=init,
         peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
@@ -157,6 +158,7 @@ async def run(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", type=Path, nargs="+")
+    p.add_argument("--model", choices=CATALOG, default=DEFAULT)
     p.add_argument("--threads", type=int, choices=range(1, 9), default=SPEECH["threads"])
     p.add_argument("--mode", choices=["direct", "stream", "both"], default="both")
     p.add_argument(

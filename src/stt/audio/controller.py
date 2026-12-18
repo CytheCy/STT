@@ -28,6 +28,8 @@ class Recorder(QObject):
         self.timer = QTimer(self, interval=40)
         self.timer.timeout.connect(self.tick)
         self.state = State.IDLE
+        self.trace = None
+        self.spool = False
         self.take = self.endpoint = self.segment = None
         self.active = ""
         self.input_key = self.output_key = ""
@@ -56,7 +58,7 @@ class Recorder(QObject):
         try:
             device = self.devices.get(key)
             self.endpoint = self.driver.Input(device)
-            self.take = Take(sink) if fresh else old
+            self.take = Take(sink, spool=self.spool, trace=self.trace) if fresh else old
             self.segment = Segment(self.take, self.endpoint.format)
             self.endpoint.start(self.segment)
             self.active = identity(device)

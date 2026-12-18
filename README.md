@@ -1,6 +1,8 @@
 # STT
 
-STT is a local Linux dictation editor and audio recorder. **Stage 4** turns spoken English into editable, punctuated text with NVIDIA Parakeet TDT 0.6B V2 INT8 and Silero VAD on CPU. Everyday operation is offline. No account, GPU or external recognition service is needed.
+STT is a local Linux dictation editor and audio recorder. **Stage 5B.1** turns spoken English into editable, punctuated text with NVIDIA Parakeet TDT 0.6B V2 INT8 and Silero VAD on CPU. Everyday operation is offline. No account, GPU or external recognition service is needed.
+
+Parakeet V2 INT8 and the 550 ms endpoint remain the defaults. Settings → Speech Recognition also offers Parakeet V3 INT8 and experimental Distil-Whisper Large V3.5 and Whisper Large V3 Turbo. The latter two need a [local whisper.cpp build](docs/whisper_cpp.md). Compare models on the same explicitly saved audio in [Recognition Lab](docs/recognition_lab.md#compare-installed-models). See the [provider guide](docs/recognition_providers.md) and [Stage 5B.1 report](docs/stage_5b1_report.md).
 
 ## Install on Fedora KDE
 
@@ -23,7 +25,7 @@ PySide6-Addons pulls in Essentials and supplies Qt Multimedia without requiring 
 
 ## Start dictating
 
-1. Launch with `./run.sh`. On a new computer open Settings → Speech Recognition. Install from Sherpa-ONNX or [import the local model files](docs/model_installation.md). Validate and close Settings.
+1. Launch with `./run.sh`. On a new computer open Settings → Speech Recognition. Install or retry or [import the local model files](docs/model_installation.md). Validate and close Settings.
 2. Select **Dictation** and the intended microphone. Place the caret in your document and press **F9**. Speak when Listening appears, including while the model loads.
 3. Pause briefly to see finalized phrases. Continue speaking or edit elsewhere. **F10** pauses and resumes. **F9** stops capture and finishes pending words. Wait for Ready to dictate, then save or copy.
 4. To change insertion position, finish, move the caret and start again. **Esc** cancels pending speech while retaining inserted text. Closing during processing stops capture and keeps the window open to finish.
@@ -47,6 +49,12 @@ Select a word or phrase STT inserted, type its replacement, then press **Ctrl+Sh
 **Ctrl+Shift+V** opens Vocabulary. The book button’s arrow toggles active dictionaries. Personal starts empty. Repeated correction detection and approximate suggestions start off. Verbatim bypasses vocabulary by default. The database and local backups contain private plaintext.
 
 Read the [vocabulary guide](docs/vocabulary.md), [matching rules](docs/vocabulary_matching.md), [dictionary formats](docs/vocabulary_import_export.md), [portable profiles](docs/portable_profiles.md), [benchmark methods](docs/vocabulary_benchmarks.md) and [Stage 4 report](docs/stage_4_report.md).
+
+## Evaluate recognition
+
+Open **Tools → Recognition Lab** with normal capture and playback stopped. Pick a test, check the microphone and Configuration, then press **Start Test**. Stop with Finish or cancel with Esc. Review the transcript, aligned errors and stage comparisons under Benchmark Results. Save Test keeps private plaintext locally. Audio is optional and unchecked on every save.
+
+See the [Lab guide](docs/recognition_lab.md), [microphone checklist](docs/microphone_validation.md), [public evaluation](docs/real_world_benchmarks.md), [dataset manifest](docs/dataset_manifest.md) and [Stage 5A report](docs/stage_5a_report.md). The Lab requires no benchmark downloads.
 
 ## Use STT
 

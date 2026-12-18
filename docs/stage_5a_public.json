@@ -1,0 +1,814 @@
+{
+  "clean": {
+    "direct": {
+      "all": {
+        "n": 180,
+        "words": 4132,
+        "errors": 88,
+        "wer": 0.021297192642787996,
+        "substitutions": 74,
+        "deletions": 9,
+        "insertions": 5,
+        "requests": 180,
+        "empty": 0,
+        "seconds": 1586.0751875
+      },
+      "under_3s": {
+        "n": 19,
+        "words": 124,
+        "errors": 2,
+        "wer": 0.016129032258064516,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 19,
+        "empty": 0,
+        "seconds": 46.9200625
+      },
+      "over_10s": {
+        "n": 59,
+        "words": 2399,
+        "errors": 51,
+        "wer": 0.0212588578574406,
+        "substitutions": 42,
+        "deletions": 7,
+        "insertions": 2,
+        "requests": 59,
+        "empty": 0,
+        "seconds": 938.8650625
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 180,
+        "words": 4132,
+        "errors": 106,
+        "wer": 0.025653436592449178,
+        "substitutions": 81,
+        "deletions": 11,
+        "insertions": 14,
+        "requests": 254,
+        "empty": 0,
+        "seconds": 1586.0751875
+      },
+      "under_3s": {
+        "n": 19,
+        "words": 124,
+        "errors": 3,
+        "wer": 0.024193548387096774,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 19,
+        "empty": 0,
+        "seconds": 46.9200625
+      },
+      "over_10s": {
+        "n": 59,
+        "words": 2399,
+        "errors": 66,
+        "wer": 0.02751146310962901,
+        "substitutions": 48,
+        "deletions": 7,
+        "insertions": 11,
+        "requests": 119,
+        "empty": 0,
+        "seconds": 938.8650625
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 180,
+        "words": 4132,
+        "errors": 106,
+        "wer": 0.025653436592449178,
+        "substitutions": 81,
+        "deletions": 11,
+        "insertions": 14,
+        "requests": 254,
+        "empty": 0,
+        "seconds": 1586.0751875
+      },
+      "under_3s": {
+        "n": 19,
+        "words": 124,
+        "errors": 3,
+        "wer": 0.024193548387096774,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 19,
+        "empty": 0,
+        "seconds": 46.9200625
+      },
+      "over_10s": {
+        "n": 59,
+        "words": 2399,
+        "errors": 66,
+        "wer": 0.02751146310962901,
+        "substitutions": 48,
+        "deletions": 7,
+        "insertions": 11,
+        "requests": 119,
+        "empty": 0,
+        "seconds": 938.8650625
+      }
+    }
+  },
+  "other": {
+    "direct": {
+      "all": {
+        "n": 180,
+        "words": 3446,
+        "errors": 109,
+        "wer": 0.03163087637840975,
+        "substitutions": 88,
+        "deletions": 12,
+        "insertions": 9,
+        "requests": 180,
+        "empty": 0,
+        "seconds": 1309.0800625
+      },
+      "under_3s": {
+        "n": 20,
+        "words": 122,
+        "errors": 9,
+        "wer": 0.07377049180327869,
+        "substitutions": 6,
+        "deletions": 2,
+        "insertions": 1,
+        "requests": 20,
+        "empty": 0,
+        "seconds": 52.385
+      },
+      "over_10s": {
+        "n": 37,
+        "words": 1401,
+        "errors": 40,
+        "wer": 0.028551034975017844,
+        "substitutions": 33,
+        "deletions": 5,
+        "insertions": 2,
+        "requests": 37,
+        "empty": 0,
+        "seconds": 540.04
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 180,
+        "words": 3446,
+        "errors": 123,
+        "wer": 0.03569355774811375,
+        "substitutions": 96,
+        "deletions": 15,
+        "insertions": 12,
+        "requests": 246,
+        "empty": 0,
+        "seconds": 1309.0800625
+      },
+      "under_3s": {
+        "n": 20,
+        "words": 122,
+        "errors": 10,
+        "wer": 0.08196721311475409,
+        "substitutions": 7,
+        "deletions": 2,
+        "insertions": 1,
+        "requests": 20,
+        "empty": 0,
+        "seconds": 52.385
+      },
+      "over_10s": {
+        "n": 37,
+        "words": 1401,
+        "errors": 53,
+        "wer": 0.03783012134189864,
+        "substitutions": 42,
+        "deletions": 7,
+        "insertions": 4,
+        "requests": 80,
+        "empty": 0,
+        "seconds": 540.04
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 180,
+        "words": 3446,
+        "errors": 123,
+        "wer": 0.03569355774811375,
+        "substitutions": 96,
+        "deletions": 15,
+        "insertions": 12,
+        "requests": 246,
+        "empty": 0,
+        "seconds": 1309.0800625
+      },
+      "under_3s": {
+        "n": 20,
+        "words": 122,
+        "errors": 10,
+        "wer": 0.08196721311475409,
+        "substitutions": 7,
+        "deletions": 2,
+        "insertions": 1,
+        "requests": 20,
+        "empty": 0,
+        "seconds": 52.385
+      },
+      "over_10s": {
+        "n": 37,
+        "words": 1401,
+        "errors": 53,
+        "wer": 0.03783012134189864,
+        "substitutions": 42,
+        "deletions": 7,
+        "insertions": 4,
+        "requests": 80,
+        "empty": 0,
+        "seconds": 540.04
+      }
+    }
+  },
+  "ihm": {
+    "direct": {
+      "all": {
+        "n": 80,
+        "words": 424,
+        "errors": 78,
+        "wer": 0.18396226415094338,
+        "substitutions": 41,
+        "deletions": 23,
+        "insertions": 14,
+        "requests": 80,
+        "empty": 3,
+        "seconds": 159.069875
+      },
+      "under_3s": {
+        "n": 62,
+        "words": 194,
+        "errors": 56,
+        "wer": 0.28865979381443296,
+        "substitutions": 31,
+        "deletions": 15,
+        "insertions": 10,
+        "requests": 62,
+        "empty": 3,
+        "seconds": 68.599875
+      },
+      "over_10s": {
+        "n": 0,
+        "words": 0,
+        "errors": 0,
+        "wer": null,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 0,
+        "empty": 0,
+        "seconds": 0
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 80,
+        "words": 424,
+        "errors": 113,
+        "wer": 0.2665094339622642,
+        "substitutions": 34,
+        "deletions": 61,
+        "insertions": 18,
+        "requests": 65,
+        "empty": 27,
+        "seconds": 159.069875
+      },
+      "under_3s": {
+        "n": 62,
+        "words": 194,
+        "errors": 81,
+        "wer": 0.4175257731958763,
+        "substitutions": 22,
+        "deletions": 55,
+        "insertions": 4,
+        "requests": 37,
+        "empty": 27,
+        "seconds": 68.599875
+      },
+      "over_10s": {
+        "n": 0,
+        "words": 0,
+        "errors": 0,
+        "wer": null,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 0,
+        "empty": 0,
+        "seconds": 0
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 80,
+        "words": 424,
+        "errors": 117,
+        "wer": 0.2759433962264151,
+        "substitutions": 34,
+        "deletions": 65,
+        "insertions": 18,
+        "requests": 65,
+        "empty": 27,
+        "seconds": 159.069875
+      },
+      "under_3s": {
+        "n": 62,
+        "words": 194,
+        "errors": 83,
+        "wer": 0.42783505154639173,
+        "substitutions": 22,
+        "deletions": 57,
+        "insertions": 4,
+        "requests": 37,
+        "empty": 27,
+        "seconds": 68.599875
+      },
+      "over_10s": {
+        "n": 0,
+        "words": 0,
+        "errors": 0,
+        "wer": null,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 0,
+        "empty": 0,
+        "seconds": 0
+      }
+    }
+  },
+  "sdm": {
+    "direct": {
+      "all": {
+        "n": 80,
+        "words": 441,
+        "errors": 163,
+        "wer": 0.36961451247165533,
+        "substitutions": 96,
+        "deletions": 41,
+        "insertions": 26,
+        "requests": 80,
+        "empty": 0,
+        "seconds": 142.9399375
+      },
+      "under_3s": {
+        "n": 65,
+        "words": 210,
+        "errors": 104,
+        "wer": 0.49523809523809526,
+        "substitutions": 60,
+        "deletions": 29,
+        "insertions": 15,
+        "requests": 65,
+        "empty": 0,
+        "seconds": 74.1099375
+      },
+      "over_10s": {
+        "n": 0,
+        "words": 0,
+        "errors": 0,
+        "wer": null,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 0,
+        "empty": 0,
+        "seconds": 0
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 80,
+        "words": 441,
+        "errors": 240,
+        "wer": 0.54421768707483,
+        "substitutions": 80,
+        "deletions": 138,
+        "insertions": 22,
+        "requests": 56,
+        "empty": 27,
+        "seconds": 142.9399375
+      },
+      "under_3s": {
+        "n": 65,
+        "words": 210,
+        "errors": 138,
+        "wer": 0.6571428571428571,
+        "substitutions": 41,
+        "deletions": 84,
+        "insertions": 13,
+        "requests": 40,
+        "empty": 25,
+        "seconds": 74.1099375
+      },
+      "over_10s": {
+        "n": 0,
+        "words": 0,
+        "errors": 0,
+        "wer": null,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 0,
+        "empty": 0,
+        "seconds": 0
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 80,
+        "words": 441,
+        "errors": 240,
+        "wer": 0.54421768707483,
+        "substitutions": 79,
+        "deletions": 139,
+        "insertions": 22,
+        "requests": 56,
+        "empty": 27,
+        "seconds": 142.9399375
+      },
+      "under_3s": {
+        "n": 65,
+        "words": 210,
+        "errors": 138,
+        "wer": 0.6571428571428571,
+        "substitutions": 41,
+        "deletions": 84,
+        "insertions": 13,
+        "requests": 40,
+        "empty": 25,
+        "seconds": 74.1099375
+      },
+      "over_10s": {
+        "n": 0,
+        "words": 0,
+        "errors": 0,
+        "wer": null,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 0,
+        "empty": 0,
+        "seconds": 0
+      }
+    }
+  },
+  "en-AU": {
+    "direct": {
+      "all": {
+        "n": 30,
+        "words": 392,
+        "errors": 53,
+        "wer": 0.13520408163265307,
+        "substitutions": 27,
+        "deletions": 1,
+        "insertions": 25,
+        "requests": 30,
+        "empty": 0,
+        "seconds": 186.510125
+      },
+      "under_3s": {
+        "n": 4,
+        "words": 20,
+        "errors": 4,
+        "wer": 0.2,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "requests": 4,
+        "empty": 0,
+        "seconds": 9.898625
+      },
+      "over_10s": {
+        "n": 4,
+        "words": 111,
+        "errors": 4,
+        "wer": 0.036036036036036036,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "requests": 4,
+        "empty": 0,
+        "seconds": 48.15
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 30,
+        "words": 392,
+        "errors": 61,
+        "wer": 0.1556122448979592,
+        "substitutions": 29,
+        "deletions": 0,
+        "insertions": 32,
+        "requests": 34,
+        "empty": 0,
+        "seconds": 186.510125
+      },
+      "under_3s": {
+        "n": 4,
+        "words": 20,
+        "errors": 4,
+        "wer": 0.2,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "requests": 4,
+        "empty": 0,
+        "seconds": 9.898625
+      },
+      "over_10s": {
+        "n": 4,
+        "words": 111,
+        "errors": 6,
+        "wer": 0.05405405405405406,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 3,
+        "requests": 6,
+        "empty": 0,
+        "seconds": 48.15
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 30,
+        "words": 392,
+        "errors": 51,
+        "wer": 0.13010204081632654,
+        "substitutions": 30,
+        "deletions": 0,
+        "insertions": 21,
+        "requests": 34,
+        "empty": 0,
+        "seconds": 186.510125
+      },
+      "under_3s": {
+        "n": 4,
+        "words": 20,
+        "errors": 4,
+        "wer": 0.2,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "requests": 4,
+        "empty": 0,
+        "seconds": 9.898625
+      },
+      "over_10s": {
+        "n": 4,
+        "words": 111,
+        "errors": 4,
+        "wer": 0.036036036036036036,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "requests": 6,
+        "empty": 0,
+        "seconds": 48.15
+      }
+    }
+  },
+  "en-GB": {
+    "direct": {
+      "all": {
+        "n": 30,
+        "words": 313,
+        "errors": 102,
+        "wer": 0.3258785942492013,
+        "substitutions": 17,
+        "deletions": 2,
+        "insertions": 83,
+        "requests": 30,
+        "empty": 0,
+        "seconds": 177.630625
+      },
+      "under_3s": {
+        "n": 3,
+        "words": 19,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 3,
+        "empty": 0,
+        "seconds": 6.655875
+      },
+      "over_10s": {
+        "n": 5,
+        "words": 96,
+        "errors": 64,
+        "wer": 0.6666666666666666,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 56,
+        "requests": 5,
+        "empty": 0,
+        "seconds": 65.235375
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 30,
+        "words": 313,
+        "errors": 114,
+        "wer": 0.36421725239616615,
+        "substitutions": 15,
+        "deletions": 12,
+        "insertions": 87,
+        "requests": 33,
+        "empty": 1,
+        "seconds": 177.630625
+      },
+      "under_3s": {
+        "n": 3,
+        "words": 19,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 3,
+        "empty": 0,
+        "seconds": 6.655875
+      },
+      "over_10s": {
+        "n": 5,
+        "words": 96,
+        "errors": 69,
+        "wer": 0.71875,
+        "substitutions": 8,
+        "deletions": 2,
+        "insertions": 59,
+        "requests": 7,
+        "empty": 0,
+        "seconds": 65.235375
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 30,
+        "words": 313,
+        "errors": 111,
+        "wer": 0.3546325878594249,
+        "substitutions": 15,
+        "deletions": 12,
+        "insertions": 84,
+        "requests": 33,
+        "empty": 1,
+        "seconds": 177.630625
+      },
+      "under_3s": {
+        "n": 3,
+        "words": 19,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 3,
+        "empty": 0,
+        "seconds": 6.655875
+      },
+      "over_10s": {
+        "n": 5,
+        "words": 96,
+        "errors": 67,
+        "wer": 0.6979166666666666,
+        "substitutions": 8,
+        "deletions": 2,
+        "insertions": 57,
+        "requests": 7,
+        "empty": 0,
+        "seconds": 65.235375
+      }
+    }
+  },
+  "en-US": {
+    "direct": {
+      "all": {
+        "n": 30,
+        "words": 460,
+        "errors": 101,
+        "wer": 0.21956521739130436,
+        "substitutions": 20,
+        "deletions": 1,
+        "insertions": 80,
+        "requests": 30,
+        "empty": 0,
+        "seconds": 229.336625
+      },
+      "under_3s": {
+        "n": 1,
+        "words": 8,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 1,
+        "empty": 0,
+        "seconds": 2.986625
+      },
+      "over_10s": {
+        "n": 6,
+        "words": 195,
+        "errors": 54,
+        "wer": 0.27692307692307694,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 49,
+        "requests": 6,
+        "empty": 0,
+        "seconds": 90.53875000000001
+      }
+    },
+    "stream": {
+      "all": {
+        "n": 30,
+        "words": 460,
+        "errors": 122,
+        "wer": 0.26521739130434785,
+        "substitutions": 27,
+        "deletions": 18,
+        "insertions": 77,
+        "requests": 43,
+        "empty": 1,
+        "seconds": 229.336625
+      },
+      "under_3s": {
+        "n": 1,
+        "words": 8,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 1,
+        "empty": 0,
+        "seconds": 2.986625
+      },
+      "over_10s": {
+        "n": 6,
+        "words": 195,
+        "errors": 55,
+        "wer": 0.28205128205128205,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 50,
+        "requests": 13,
+        "empty": 0,
+        "seconds": 90.53875000000001
+      }
+    },
+    "Clean Dictation": {
+      "all": {
+        "n": 30,
+        "words": 460,
+        "errors": 120,
+        "wer": 0.2608695652173913,
+        "substitutions": 27,
+        "deletions": 18,
+        "insertions": 75,
+        "requests": 43,
+        "empty": 1,
+        "seconds": 229.336625
+      },
+      "under_3s": {
+        "n": 1,
+        "words": 8,
+        "errors": 0,
+        "wer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "requests": 1,
+        "empty": 0,
+        "seconds": 2.986625
+      },
+      "over_10s": {
+        "n": 6,
+        "words": 195,
+        "errors": 55,
+        "wer": 0.28205128205128205,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 50,
+        "requests": 13,
+        "empty": 0,
+        "seconds": 90.53875000000001
+      }
+    }
+  }
+}

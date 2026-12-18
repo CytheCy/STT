@@ -14,8 +14,9 @@ from PySide6.QtWidgets import (
 
 from stt.audio.controller import State
 from stt.audio.pcm import RATE
+from stt.recognition.models import CATALOG
 
-from .dictation import Dictation, Phase, availability
+from .dictation import Dictation, Phase, available_model
 from .jobs import run
 from .widgets import Picker, Scope, button, icon
 
@@ -117,7 +118,7 @@ class Controls(QWidget):
 
     def apply(self):
         if not self.speech.session:
-            self.speech.phase = availability()
+            self.speech.phase = available_model(self.prefs.get("model"))
             if self.rec.state == State.IDLE:
                 self.mode.setCurrentText(
                     self.prefs.get("mode") if self.speech.phase == Phase.READY else "Record Audio"
@@ -178,7 +179,9 @@ class Controls(QWidget):
         if self.dictating:
             active = bool(d.session)
             finishing = d.phase == Phase.FINISHING
+            spec = CATALOG.get(self.prefs.get("model"))
             state = d.status
+            self.mode.setToolTip(spec.label if spec else "Model unavailable")
             title = "Stop dictation" if active else "Dictate"
             if d.phase == Phase.RETRY:
                 title = "Retry speech"
@@ -201,7 +204,7 @@ class Controls(QWidget):
         elif d.phase in (Phase.MISSING, Phase.UNAVAILABLE):
             hint = "Set up speech in Settings"
         else:
-            hint = ""
+            hint = spec.label if self.dictating and spec else ""
         self.hint.setText(hint)
         self.hint.setVisible(bool(hint))
         self.status.emit(state, name)

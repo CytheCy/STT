@@ -48,6 +48,7 @@ DEFAULTS = dict(
     confirm_recording=True,
 )
 LOCAL = dict(
+    model="parakeet-v2",
     listen=False,
     mic="",
     output="",
@@ -83,7 +84,7 @@ class Preferences:
             return default
 
     def speech(self):
-        return {key: self.get(key) for key in SPEECH}
+        return dict({key: self.get(key) for key in SPEECH}, model=self.get("model"))
 
     def set(self, name, value):
         (self.local if name in LOCAL else self.user).setValue(name, value)

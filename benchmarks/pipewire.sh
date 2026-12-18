@@ -22,5 +22,18 @@ STT_PRIVATE_AUDIO="$test_module" .venv/bin/python -u benchmarks/loopback.py
 if [ "$#" -gt 0 ]; then
     mkdir -p "$d/STT/models"
     ln -s "$models" "$d/STT/models/current"
-    STT_PRIVATE_AUDIO=yes .venv/bin/python -u benchmarks/dictate.py "$1"
+    if [ -n "${STT_BENCH_MODEL:-}" ]; then
+        case "$STT_BENCH_MODEL" in
+            parakeet-v3|turbo-*|distil-*)
+                ln -s "$(dirname "$models")/$STT_BENCH_MODEL" "$d/STT/models/$STT_BENCH_MODEL"
+                ln -s "$(dirname "$models")/../runtime" "$d/STT/runtime" ;;
+            parakeet-v2) ;;
+            *) exit 1 ;;
+        esac
+    fi
+    if [ "${STT_LAB_GUIDE:-0}" = "1" ]; then
+        STT_PRIVATE_AUDIO=yes .venv/bin/python -u benchmarks/lab_loopback.py "$1"
+    else
+        STT_PRIVATE_AUDIO=yes .venv/bin/python -u benchmarks/dictate.py "$1"
+    fi
 fi

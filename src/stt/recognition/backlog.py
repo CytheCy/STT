@@ -2,12 +2,15 @@
 
 from collections import deque
 from threading import Lock
+from time import perf_counter
 
 SECOND = 64000
 
 
 class Backlog:
-    def __init__(self):
+    def __init__(self, trace=None):
+        self.trace = trace
+        self.stamps = deque()
         self.lock = Lock()
         self.blocks = deque()
         self.size = 0
@@ -23,6 +26,8 @@ class Backlog:
                 while view:
                     if not self.blocks or self.blocks[-1] is None or len(self.blocks[-1]) >= SECOND:
                         self.blocks.append(bytearray())
+                        if self.trace is not None:
+                            self.stamps.append(perf_counter())
                     free = SECOND - len(self.blocks[-1])
                     self.blocks[-1].extend(view[:free])
                     view = view[free:]
@@ -34,6 +39,8 @@ class Backlog:
                 block = self.blocks.popleft()
                 if block is not None:
                     self.size -= len(block)
+                    if self.trace is not None:
+                        self.trace("pcm_queue", perf_counter() - self.stamps.popleft())
                 return bytes(block or b""), block is None
 
     @property

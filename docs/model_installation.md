@@ -4,7 +4,7 @@ STT 0.2 uses the [Sherpa-ONNX NeMo transducer distribution](https://k2-fsa.githu
 
 ## Install once
 
-From Settings → Speech Recognition choose **Install from Sherpa-ONNX**. Only this explicit action downloads files. Provide about 1.2 GiB free in addition to any existing installation. The progress bar restarts per file and verification pass. Cancel stops at a transfer checkpoint. A blocked network read may take up to its timeout to return. Retry to restart an interrupted download. There is no background update check.
+From Settings → Speech Recognition choose **Install or retry**. Only this explicit action downloads files. Provide about 1.2 GiB free in addition to any existing installation. The progress bar restarts per file and verification pass. Cancel stops at a transfer checkpoint. A blocked network read may take up to its timeout to return. Retry to restart an interrupted download. There is no background update check.
 
 The [official release](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) publishes the two assets below. STT pins their SHA-256 digests from [release metadata](https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/asr-models).
 
@@ -20,7 +20,7 @@ Installation holds a local lock. STT checks the archive before reading regular m
 ## Transfer without network access
 
 1. On the installed computer, copy the **contents** of current to removable storage. Follow the directory link. Copy only the model files and manifest, keeping drafts and settings private.
-2. On the offline computer select **Import folder** and choose that copied directory. Alternatively transfer both official downloads together. Select **Import archive** and choose the unchanged tar.bz2 with silero_vad.onnx beside it. Import never downloads missing files.
+2. On the offline computer select **Import folder** and choose that copied directory. Alternatively transfer both official downloads together. Select **Import file** and choose the unchanged tar.bz2 with silero_vad.onnx beside it. Import never downloads missing files.
 3. Select **Validate files**, close Settings, select Dictation and press F9. No model-specific account or accelerator is needed.
 
 For an offline Python setup, use a connected Linux computer with a compatible Python minor version, architecture and platform. Build a wheelhouse from this checkout, then copy that directory and the project sources to the target. Run the second group on the offline target. No virtual environment needs to be copied.
@@ -36,3 +36,11 @@ python3 -m venv .venv
 ```
 
 If loading fails, validate the files, check free memory, and run `.venv/bin/python -m pip check`. Reinstall from a known good copy on a hash or size mismatch. The pinned [Sherpa Python wheel](https://pypi.org/project/sherpa-onnx/2.0.4/) and matching core wheel must be available for your interpreter and CPU. Use a supported project-local interpreter if wheels are unavailable. Leave system Python unchanged.
+
+## Multiple installed models
+
+The selector on Settings → Speech Recognition initially shows V2. **Install or retry** downloads the chosen release plus Silero after explicit action. **Import file** takes the matching archive or GGML file with silero_vad.onnx beside it. **Import folder** validates a transferred bundle. Select **Open model folder** to locate its contents. Validation hashes every payload. Installation and verification run on a file worker. The download and staging copies can temporarily require twice the installed space. Cancel or retry at the file progress dialog. Retry restarts the transfer.
+
+**Select and load** takes effect immediately after the isolated worker signals readiness, even if Settings is later cancelled. Finish outstanding speech before switching. **Unload active model** leaves its selection intact. Select a different model before removing a managed installation. Removal asks for confirmation. The default V2 location remains unchanged. Other links under the same models directory use the keys in the [provider list](recognition_providers.md).
+
+V3 uses [sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2](https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2), 488251891 bytes, SHA-256 `a2bc508667e1016024d4a335627c1f3d866a0b9e70a2279fed299b18e756e3d1`. The same four payload filenames have independent pins. [Whisper installation](whisper_cpp.md) requires a separate local runtime build, including after offline transfer to another system. Only the two locally derived Distil quantizations are import-only.

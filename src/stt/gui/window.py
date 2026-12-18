@@ -46,6 +46,7 @@ class Window(QMainWindow):
         self.edit.setPlaceholderText("Start writing or open a document…")
         self.build_status()
         self.docs = Documents(self, self.edit, self.prefs)
+        self.menuBar().addMenu("&Tools").addAction("Recognition &Lab…", self.open_lab)
         self.build_toolbar()
         self.build_find()
         self.controls = Controls(self.rec, self.prefs, self)
@@ -82,6 +83,23 @@ class Window(QMainWindow):
             )
             self.speech.finished.connect(view.clear)
         QTimer.singleShot(0, self, self.startup)
+
+    def open_lab(self):
+        if self.speech.session or self.rec.state in (State.RECORDING, State.PLAYING):
+            self.notice("Finish capture or playback before opening Recognition Lab.")
+            return
+        import sqlite3
+
+        from .lab import Lab
+
+        try:
+            self.speech.unload()
+            dialog = Lab(self)
+        except (OSError, ValueError, sqlite3.Error):
+            self.notice("Cannot open private Lab storage. Check local data and permissions.")
+            return
+        dialog.exec()
+        dialog.deleteLater()
 
     def startup(self):
         self.docs.startup()

@@ -35,6 +35,10 @@ def run(path):
         raise SystemExit("Use benchmarks/pipewire.sh")
     app = QApplication([])
     w = Window()
+    if key := os.environ.get("STT_BENCH_MODEL"):
+        w.prefs.set("model", key)
+        w.prefs.set("threads", 4)
+        w.controls.apply()
     if os.environ.get("STT_BENCH_VOCABULARY") == "1":
         from vocabulary_scale import generated
 
@@ -50,9 +54,16 @@ def run(path):
     c = w.controls
     r = w.rec
     errors = []
+    import json
+
+    from stt.lab.report import Trace
+
+    trace = r.trace = Trace()
+    d.committed.connect(trace.commit)
     r.problem.connect(errors.append)
     samples = np.frombuffer(b"".join(pcm(path)), "<f4")
     last = np.flatnonzero(abs(samples) > 0.02 * abs(samples).max())[-1] / 16000
+    trace.threshold = 0.02 * abs(samples).max()
     data = samples.repeat(3).tobytes()
     commits = []
     d.committed.connect(lambda msg: commits.append((clock(), msg["seconds"], msg["text"])))
@@ -106,6 +117,14 @@ def run(path):
             sender.join()
             return start + last
 
+    def delivered(count, seconds):
+        wait(seconds)
+        if os.environ.get("STT_BENCH_MODEL"):
+            deadline = clock() + 180
+            while len(commits) <= count and clock() < deadline:
+                wait(0.1)
+            wait(0.15)
+
     def activate():
         select()
         t = clock()
@@ -120,7 +139,7 @@ def run(path):
         start = clock()
         activate()
         end = speak()
-        wait(3)
+        delivered(0, 3)
         assert commits, (errors, d.phase)
         print(
             "Load", d.load_seconds, "first", commits[0][0] - start, "endpoint", commits[-1][0] - end
@@ -138,7 +157,7 @@ def run(path):
             if "module-remap-source" in s and "testinput" in s
         )
         subprocess.run(["pactl", "unload-module", module], check=True)
-        wait(2)
+        delivered(count, 2)
         assert r.state == State.PAUSED and len(commits) > count, (errors, d.phase)
         subprocess.run(
             [
@@ -156,7 +175,7 @@ def run(path):
         count = len(commits)
         speak()
         c.toggle()
-        wait(2)
+        delivered(count, 2)
         assert not d.session and len(commits) > count, (errors, d.phase)
         print("Loaded idle MiB", rss(os.getpid()) + rss(d.process.processId()))
         activate()
@@ -164,7 +183,7 @@ def run(path):
         for _ in range(4):
             count = len(commits)
             end = speak()
-            wait(2)
+            delivered(count, 2)
             assert len(commits) > count, (errors, d.phase)
             endpoints.append(commits[-1][0] - end)
         c.toggle()
@@ -195,6 +214,37 @@ def run(path):
             )
         print("Vocabulary changes per delivery", changes)
         print("Audio events", errors)
+        print("Trace ms", json.dumps(trace.report()))
+        if os.environ.get("STT_LAB_SWEEP") == "1":
+            assert path.stem == "1995-1836-0002"
+            # Tail annotated at 2.10 s from independent 20 ms amplitude windows.
+            for ms in (300, 400, 500, 550, 650, 800):
+                w.prefs.set("silence", ms)
+                activate()
+                for _ in range(150):
+                    if d.loaded:
+                        break
+                    wait(0.1)
+                assert d.loaded
+                for _ in range(3):
+                    count = len(commits)
+                    end = speak() - last + 2.10
+                    wait(2.5)
+                    assert len(commits) > count
+                    text = " ".join(c[2] for c in commits[count:])
+                    print(
+                        "Sweep",
+                        ms,
+                        round(1000 * (commits[-1][0] - end), 2),
+                        len(commits) - count,
+                        score(ref.read_text(), text)["errors"],
+                        int(text.endswith("?")),
+                        round(1000 * (trace.activity[-1][1] - end), 2),
+                        trace.samples["endpoint_silence_estimate"][-1],
+                    )
+                c.toggle()
+                wait(0.5)
+                assert not d.session
         assert len(errors) == 1 and not d.session and d.loaded
     finally:
         d.cancel()

@@ -45,3 +45,11 @@ See the [Stage 2 report](stage_2_report.md) for measured results. The extended r
 ## Stage 3 comparison
 
 Add `--profiles` to the WAV command to keep raw direct and stream rows and add separate Clean Dictation, Fiction, Verbatim and factory Custom rows for each stream. Profile rows share the original recognition timings. See [cleanup benchmarks](cleanup_benchmarks.md) for scoring, the frozen corpus, synthetic speech and reproduction commands.
+
+## Stage 5A
+
+The [Lab](recognition_lab.md) uses its own extended metrics. The [public baseline](real_world_benchmarks.md) retains this CLI's original lexical conventions for continuity. The original fixture definitions and earlier reports remain frozen.
+
+## Stage 5B.1
+
+Use [the comparison protocol](model_comparison.md) for opt-in real-model tests, verified shared boundaries, alternate model keys, CPU sweeps and sequential replay. The legacy V2 commands above retain their defaults.

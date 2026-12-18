@@ -182,7 +182,19 @@ def model_job(parent, operation):
 
 
 def add_models(form, parent, win):
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QDesktopServices
+
+    from .jobs import run as file_job
+
     parent.model_changed = False
+    d = win.speech
+    choose = QComboBox()
+    choose.setAccessibleName("Recognition model")
+    for key, spec in models.CATALOG.items():
+        choose.addItem(spec.label, key)
+    choose.setCurrentIndex(max(0, choose.findData(parent.prefs.get("model"))))
+    form.addRow("Model", choose)
     info = QLabel()
     info.setWordWrap(True)
     info.setTextFormat(Qt.TextFormat.PlainText)
@@ -190,75 +202,168 @@ def add_models(form, parent, win):
     form.addRow(info)
 
     def update():
-        path = models.location()
-        issue = models.status(path)
-        size = sum((path / f).stat().st_size for f in models.FILES if (path / f).is_file())
+        key = choose.currentData()
+        spec = models.CATALOG[key]
+        path = models.path_for(key)
+        issue = models.status(path, key)
+        runtime = models.runtime_issue(key)
+        active = parent.prefs.get("model") == key
         status = issue or "Installed"
-        loaded = " · Loaded" if win.speech.loaded else ""
-        info.setText(
-            f"English · Parakeet TDT 0.6B V2 INT8 + Silero VAD\n{status} · {size / 2**20:.1f} MiB{loaded}\n{path}"
+        if active:
+            status += " · Selected"
+            if d.loaded:
+                status += " · Loaded"
+        size = sum(n for n, _ in models.files(key).values())
+        transfer = (
+            f"Download {(spec.size + models.FILES[models.VAD][0]) / 2**20:.1f} MiB"
+            if spec.url
+            else "Local quantization · import only"
         )
+        info.setText(
+            "\n".join(
+                filter(
+                    None,
+                    [
+                        status,
+                        f"{spec.provider} {spec.runtime} · CPU + Silero · {spec.license}",
+                        spec.language,
+                        d.measurements.get(key),
+                        f"{transfer} · {size / 2**20:.1f} MiB installed size",
+                        str(path),
+                        runtime,
+                    ],
+                )
+            )
+        )
+        idle = not d.session and not d.switching
+        for b in actions:
+            b.setEnabled(idle)
+        download.setEnabled(idle and bool(spec.url))
+        select.setEnabled(idle and not issue and not runtime)
+        remove.setEnabled(idle and path.is_symlink() and not active)
+        reveal.setEnabled(path.is_dir())
+        read.setEnabled(idle and win.rec.state not in (State.RECORDING, State.PLAYING))
+        unload.setEnabled(idle and d.loaded)
+        validate.setEnabled(idle and path.is_dir())
 
-    def run(kind):
+    def manage(kind):
+        key = choose.currentData()
+        path = models.path_for(key)
         try:
             source = None
             if kind == "folder":
                 source = QFileDialog.getExistingDirectory(
-                    parent, "Folder with Parakeet and silero_vad.onnx"
+                    parent, "Model folder including silero_vad.onnx"
                 )
-            if kind == "archive":
+            elif kind == "file":
                 source = QFileDialog.getOpenFileName(
                     parent,
-                    "Parakeet archive beside silero_vad.onnx",
+                    "Model file beside silero_vad.onnx",
                     "",
-                    "Sherpa archive (*.tar.bz2)",
+                    f"Release ({models.CATALOG[key].filename})",
                 )[0]
             if source == "":
                 return
             if kind == "validate":
-                model_job(parent, lambda progress: models.validate(models.location(), progress))
+                model_job(parent, lambda progress: models.validate(path, progress, key))
+            elif kind == "remove":
+                if (
+                    key == parent.prefs.get("model")
+                    or QMessageBox.question(
+                        parent,
+                        "Remove model",
+                        f"Delete {models.CATALOG[key].label} from this computer?",
+                        QMessageBox.Yes | QMessageBox.No,
+                        QMessageBox.No,
+                    )
+                    != QMessageBox.Yes
+                ):
+                    return
+                file_job(parent, "Removing model", models.remove, key)
+                return
             else:
-                model_job(parent, lambda progress: models.install(source, progress))
-                win.speech.unload()
+                model_job(parent, lambda progress: models.install(source, progress, key))
+                if key == parent.prefs.get("model"):
+                    d.unload()
                 parent.model_changed = True
-            update()
             QMessageBox.information(
-                parent, "Speech models", "All five model files match the verified release."
+                parent, "Speech models", "All model files match the verified release."
             )
         except CancelledError:
             return
         except Exception as e:
             QMessageBox.warning(parent, "Model operation failed", str(e))
+        finally:
+            update()
 
-    def unload():
-        win.speech.unload()
+    def switch():
+        key = choose.currentData()
+        box = QProgressDialog("Loading " + models.CATALOG[key].label, "Cancel", 0, 0, parent)
+        box.setWindowTitle("Switch recognition model")
+        box.setAutoClose(False)
+        d.switched.connect(box.done)
+        try:
+            if not d.switch(key):
+                QMessageBox.warning(
+                    parent, "Model unavailable", "Finish dictation and validate the model first."
+                )
+                return
+            parent.model_changed = True
+            box.exec()
+            if d.switching:
+                d.unload()
+            elif not d.loaded:
+                choose.setCurrentIndex(max(0, choose.findData(parent.prefs.get("model"))))
+                QMessageBox.warning(
+                    parent,
+                    "Initialization failed",
+                    "Previous selection retained. Use Select and load to restore it.",
+                )
+        finally:
+            d.switched.disconnect(box.done)
+            box.deleteLater()
+            update()
+
+    def release():
+        d.unload()
         update()
 
     def test():
-        unload()
+        release()
         dialog = Reading(parent)
         dialog.exec()
         dialog.deleteLater()
 
+    actions = []
+
     def action(title, callback):
         b = QPushButton(title)
         b.setAutoDefault(False)
-        b.setEnabled(not win.speech.session)
         b.clicked.connect(callback)
+        actions.append(b)
         return b
 
-    form.addRow(
-        action("Install from Sherpa-ONNX…", lambda: run("install")),
-        action("Validate files", lambda: run("validate")),
+    download = action("Install or retry…", lambda: manage("download"))
+    validate = action("Validate files", lambda: manage("validate"))
+    select = action("Select and load", switch)
+    unload = action("Unload active model", release)
+    remove = action("Remove…", lambda: manage("remove"))
+    reveal = action(
+        "Open model folder",
+        lambda: QDesktopServices.openUrl(
+            QUrl.fromLocalFile(str(models.path_for(choose.currentData()).resolve()))
+        ),
     )
+    read = action("Test active model…", test)
+    form.addRow(download, validate)
     form.addRow(
-        action("Import folder…", lambda: run("folder")),
-        action("Import archive…", lambda: run("archive")),
+        action("Import folder…", lambda: manage("folder")),
+        action("Import file…", lambda: manage("file")),
     )
-    read = action("Test dictation…", test)
-    if win.rec.state in (State.RECORDING, State.PLAYING):
-        read.setEnabled(False)
-    form.addRow(action("Unload model", unload), read)
+    form.addRow(select, unload)
+    form.addRow(reveal, remove)
+    form.addRow(read)
+    choose.currentIndexChanged.connect(update)
     try:
         update()
     except OSError:
